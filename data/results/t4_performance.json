@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-12-25T07:32:54+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "opencv": "4.13.0",
+    "numpy": "2.4.1",
+    "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_count": 12
+  },
+  "resolution": [
+    1280,
+    720
+  ],
+  "config": {
+    "source": 0,
+    "words_path": null,
+    "filter_name": "median",
+    "ksize": 5,
+    "bilateral_d": 5,
+    "bilateral_sigma_color": 50.0,
+    "bilateral_sigma_space": 50.0,
+    "threshold_mode": "adaptive",
+    "block_size": 51,
+    "adaptive_c": 10.0,
+    "clahe": false,
+    "width": 1280,
+    "height": 720,
+    "downscale": 0.5,
+    "mirror": false,
+    "warmup_frames": 5,
+    "grid_cell_px": 64,
+    "tolerant_search": true,
+    "vote_frames": 3,
+    "redetect_interval": 15,
+    "blur_threshold": 1.25,
+    "stable_motion_px": 2.0,
+    "verify_every": 5,
+    "debug": false,
+    "snapshot_dir": "data/snapshots/live",
+    "max_frames": null,
+    "no_display": false,
+    "loop": null,
+    "log_timings": null
+  },
+  "target_min_fps": 15.0,
+  "micro_ms": {
+    "pose_track_klt_ransac": {
+      "median": 5.1734,
+      "p95": 6.7856
+    },
+    "grid_from_corners_warp": {
+      "median": 3.7792,
+      "p95": 4.502
+    },
+    "focus_score": {
+      "median": 1.0538,
+      "p95": 1.236
+    },
+    "read_single_orientation_10x10": {
+      "median": 31.5862,
+      "p95": 37.548
+    }
+  },
+  "static_in_memory": {
+    "label": "static_1280x720",
+    "warmup_frames": 10,
+    "timed_frames": 120,
+    "full_detections_total": 9,
+    "full_detection_pct_total": 6.92,
+    "search_runs_total": 1,
+    "reads_total": 28,
+    "verifies_total": 25,
+    "processing_ms": {
+      "median": 46.935931498410355,
+      "p95": 91.99385239944604
+    },
+    "frame_ms": {
+      "median": 46.935931498410355,
+      "p95": 91.99385239944604
+    },
+    "fps": {
+      "median": 21.307244973197907,
+      "p95": 34.027978481126524
+    },
+    "stages_ms": {
+      "preprocess": {
+        "median": 21.549221499299165,
+        "p95": 43.079649199898995
+      },
+      "track": {
+        "median": 12.014216499665054,
+        "p95": 24.26350909954635
+      },
+      "letters": {
+        "median": 32.20112200051517,
+        "p95": 68.83051530003283
+      },
+      "hud": {
+        "median": 2.564047000305436,
+        "p95": 3.074200100490993
+      },
+      "detect": {
+        "median": 23.947292000229936,
+        "p95": 30.894047900164875
+      }
+    },
+    "meets_15fps_median": true
+  },
+  "pan_smooth_in_memory": {
+    "label": "pan_smooth_1280x720",
+    "warmup_frames": 10,
+    "timed_frames": 120,
+    "full_detections_total": 9,
+    "full_detection_pct_total": 6.92,
+    "search_runs_total": 1,
+    "reads_total": 4,
+    "verifies_total": 1,
+    "processing_ms": {
+      "median": 29.79559149935085,
+      "p95": 45.956978101457935
+    },
+    "frame_ms": {
+      "median": 29.79559149935085,
+      "p95": 45.956978101457935
+    },
+    "fps": {
+      "median": 33.56201206297921,
+      "p95": 34.93075969763397
+    },
+    "stages_ms": {
+      "preprocess": {
+        "median": 17.47498349959642,
+        "p95": 19.36959329923411
+      },
+      "track": {
+        "median": 10.409471000457415,
+        "p95": 11.959698698865395
+      },
+      "hud": {
+        "median": 1.7826934990807786,
+        "p95": 1.9569803496779057
+      },
+      "detect": {
+        "median": 17.200318499817513,
+        "p95": 18.823234599494754
+      }
+    },
+    "meets_15fps_median": true
+  },
+  "liveloop_static_folder": {
+    "label": "liveloop_static_folder_1280x720",
+    "frames_timed": 120,
+    "full_detections_total": 9,
+    "full_detection_pct_total": 6.92,
+    "processing_ms": {
+      "median": 28.071558499505045,
+      "p95": 79.00008255173816
+    },
+    "frame_ms": {
+      "median": 68.1648479994692,
+      "p95": 115.87511985153469
+    },
+    "fps": {
+      "median": 14.670413114129769,
+      "p95": 15.73331213260848
+    },
+    "stages_ms": {
+      "read": {
+        "median": 38.83724600018468,
+        "p95": 54.89322475050358
+      },
+      "preprocess": {
+        "median": 15.88374049970298,
+        "p95": 26.75902359897009
+      },
+      "track": {
+        "median": 9.640465000302356,
+        "p95": 18.621978798910277
+      },
+      "letters": {
+        "median": 29.69876550105255,
+        "p95": 37.96025080055187
+      },
+      "hud": {
+        "median": 1.9892229993274668,
+        "p95": 3.3233374514566094
+      },
+      "display": {
+        "median": 0.001633000465517398,
+        "p95": 0.002826101081154775
+      },
+      "detect": {
+        "median": 21.216520999587374,
+        "p95": 22.18301965021965
+      }
+    },
+    "meets_15fps_median": false
+  },
+  "caveat": "Benchmarks are headless 1280x720 (no live webcam wait, no cv2.imshow); live webcam FPS is bounded by camera exposure and GUI overhead."
+}

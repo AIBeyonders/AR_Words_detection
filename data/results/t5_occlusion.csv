@@ -1,0 +1,13 @@
+case,kind,gt_occ_frac,pred_occ_frac,precision,recall,iou,false_pos_rate
+hand_blob_25,occluded,0.1056,0.1067,0.9889,0.9994,0.9883,0.0013
+hand_blob_40,occluded,0.1731,0.1748,0.9906,0.9998,0.9904,0.002
+pen_bar_stripe_25,occluded,0.2641,0.2774,0.9519,1.0,0.9519,0.0181
+pen_bar_matte_25,occluded,0.2641,0.2774,0.9519,1.0,0.9519,0.0181
+colored_marker_20,occluded,0.2056,0.2193,0.9375,1.0,0.9375,0.0172
+lighting_even,no_occlusion,0.0,0.0,,,,0.0
+lighting_dim_0.35,no_occlusion,0.0,0.0,,,,0.0
+lighting_gradient_0.4_1.0,no_occlusion,0.0,0.0,,,,0.0
+lighting_shadow_half_0.45,no_occlusion,0.0,0.0,,,,0.0
+lighting_vignette_0.65,no_occlusion,0.0,0.0,,,,0.0
+lighting_mixed_warm,no_occlusion,0.0,0.0,,,,0.0
+lighting_harsh_shadow_0.25,no_occlusion,0.0,0.0,,,,0.0

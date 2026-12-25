@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-12-25T08:19:54+00:00",
+  "environment": {
+    "python": "3.12.3",
+    "opencv": "4.13.0",
+    "numpy": "2.4.1",
+    "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_count": 12
+  },
+  "resolution": [
+    1280,
+    720
+  ],
+  "config": {
+    "source": 0,
+    "words_path": null,
+    "filter_name": "median",
+    "ksize": 5,
+    "bilateral_d": 5,
+    "bilateral_sigma_color": 50.0,
+    "bilateral_sigma_space": 50.0,
+    "threshold_mode": "adaptive",
+    "block_size": 51,
+    "adaptive_c": 10.0,
+    "clahe": false,
+    "width": 1280,
+    "height": 720,
+    "downscale": 0.5,
+    "mirror": false,
+    "warmup_frames": 5,
+    "grid_cell_px": 64,
+    "tolerant_search": true,
+    "vote_frames": 3,
+    "redetect_interval": 15,
+    "blur_threshold": 1.25,
+    "stable_motion_px": 2.0,
+    "verify_every": 5,
+    "smooth_pose": true,
+    "smooth_alpha": 0.35,
+    "occlusion_mask": true,
+    "debug": false,
+    "snapshot_dir": "data/snapshots/live",
+    "max_frames": null,
+    "no_display": false,
+    "loop": null,
+    "log_timings": null
+  },
+  "target_min_fps": 15.0,
+  "micro_ms": {
+    "build_overlay_canvas": {
+      "median": 48.7707,
+      "p95": 58.3519
+    },
+    "occlusion_mask": {
+      "median": 2.6741,
+      "p95": 3.3271
+    },
+    "ar_project_cached": {
+      "median": 6.8453,
+      "p95": 7.9767
+    }
+  },
+  "static_in_memory": {
+    "label": "t5_static_1280x720",
+    "warmup_frames": 10,
+    "timed_frames": 120,
+    "full_detection_pct_total": 6.92,
+    "cache_redraws": 1,
+    "cache_hits": 125,
+    "cache_hit_pct": 99.21,
+    "processing_ms": {
+      "median": 46.33761950117332,
+      "p95": 93.45256374872406
+    },
+    "frame_ms": {
+      "median": 46.33761950117332,
+      "p95": 93.45256374872406
+    },
+    "fps": {
+      "median": 21.582260623612058,
+      "p95": 27.98700307249838
+    },
+    "stages_ms": {
+      "preprocess": {
+        "median": 18.78236700031266,
+        "p95": 27.651393500218546
+      },
+      "track": {
+        "median": 10.433413499413291,
+        "p95": 20.37496790117075
+      },
+      "letters": {
+        "median": 31.170164998911787,
+        "p95": 40.17945654959476
+      },
+      "ar": {
+        "median": 8.193107000806776,
+        "p95": 12.736884599416953
+      },
+      "hud": {
+        "median": 2.6317170004404034,
+        "p95": 4.4264133000069705
+      },
+      "detect": {
+        "median": 20.78447399981087,
+        "p95": 22.462116700171464
+      }
+    },
+    "meets_15fps_median": true
+  },
+  "pan_smooth_in_memory": {
+    "label": "t5_pan_smooth_1280x720",
+    "warmup_frames": 10,
+    "timed_frames": 120,
+    "full_detection_pct_total": 6.92,
+    "cache_redraws": 1,
+    "cache_hits": 125,
+    "cache_hit_pct": 99.21,
+    "processing_ms": {
+      "median": 39.96275650024472,
+      "p95": 55.185663899465
+    },
+    "frame_ms": {
+      "median": 39.96275650024472,
+      "p95": 55.185663899465
+    },
+    "fps": {
+      "median": 25.023299728144387,
+      "p95": 26.993680226536085
+    },
+    "stages_ms": {
+      "preprocess": {
+        "median": 18.008054999882006,
+        "p95": 20.2755341010743
+      },
+      "track": {
+        "median": 10.65933850077272,
+        "p95": 12.884401000155776
+      },
+      "ar": {
+        "median": 8.260688500740798,
+        "p95": 9.724238199032696
+      },
+      "hud": {
+        "median": 2.434325000649551,
+        "p95": 2.815997949892335
+      },
+      "detect": {
+        "median": 17.715947499709728,
+        "p95": 19.628135749371722
+      }
+    },
+    "meets_15fps_median": true
+  },
+  "caveat": "Headless 1280x720 benchmarks (no webcam wait or imshow overhead). Validate camera-capped FPS and live window compositing separately."
+}

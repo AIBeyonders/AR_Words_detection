@@ -8,12 +8,12 @@ from dataclasses import asdict, dataclass
 import cv2
 
 from .config import FILTER_CHOICES, THRESHOLD_CHOICES, RuntimeConfig
-from .grid import detect_grid, draw_grid_overlay
+from .grid import draw_grid_overlay
 from .hud import HudInfo, render_hud
+from .overlay import ARProjector, MISSING_COLOR_BGR, word_color
 from .packet import FramePacket
 from .preprocess import preprocess_frame
-from .reader import read_all_orientations
-from .search import load_words, search_with_orientation
+from .search import load_words
 from .snapshots import SnapshotError, SnapshotManager
 from .timing import (
     StageTimer,
@@ -21,6 +21,11 @@ from .timing import (
     TimingSummary,
     build_timing_report,
     write_json,
+)
+from .tracking import (
+    TrackerState,
+    TrackingController,
+    draw_tracking_overlay,
 )
 from .video_source import VideoSource
 
@@ -74,11 +79,12 @@ def decode_key(key: int | None) -> KeyAction:
 
 
 class LiveLoop:
-    """Interactive loop that reads frames, preprocesses them, detects/reads the grid, draws the HUD and handles keys.
+    """Interactive loop that reads, preprocesses, tracks/reads the grid, draws the HUD and handles keys.
 
-    Stage timing names: ``read``, ``preprocess``, ``detect``, ``letters``,
-    ``search``, ``hud``, ``display`` (+ ``snapshot`` on frames where ``s`` was
-    pressed).
+    T5 stage timing names: ``read``, ``preprocess``, ``track``, ``detect``,
+    ``letters``, ``search``, ``ar``, ``hud``, ``display``
+    (``detect``/``letters``/``search`` run only in the state-machine steps that
+    need them, plus ``snapshot`` on demand).
     """
 
     def __init__(
@@ -87,7 +93,7 @@ class LiveLoop:
         *,
         source: VideoSource | None = None,
         display: bool | None = None,
-        window_name: str = "AR Word Search - T3",
+        window_name: str = "AR Word Search - T5",
     ) -> None:
         config.validate()
         self.config = config
@@ -95,6 +101,8 @@ class LiveLoop:
         self.words: tuple[str, ...] = (
             tuple(load_words(config.words_path)) if config.words_path else ()
         )
+        self.tracking = TrackingController(config, self.words)
+        self.ar_projector = ARProjector(config)
         self.display = (not config.no_display) if display is None else bool(display)
         self.source = source if source is not None else VideoSource(
             config.source,
@@ -155,39 +163,17 @@ class LiveLoop:
                         adaptive_c=cfg.adaptive_c,
                         clahe=cfg.clahe,
                     )
-                with timer.stage("detect"):
-                    packet.grid = detect_grid(
-                        packet.gray,
-                        raw_gray=packet.raw_gray,
-                        detect_input=packet.detect_input,
-                        detect_scale=packet.detect_scale,
-                        cell_px=cfg.grid_cell_px,
+                # T4 state machine: SEARCH -> LOCK -> READ -> TRACK -> LOST
+                # handles grid detection, KLT/RANSAC pose tracking, temporal
+                # letter voting and search reruns inside their own stages.
+                self.tracking.step(packet, frame_index, timer=timer)
+                with timer.stage("ar"):
+                    packet.ar = self.ar_projector.project(
+                        packet.raw,
+                        packet.grid,
+                        packet.search,
+                        packet.tracking,
                     )
-                orientation_grids = None
-                with timer.stage("letters"):
-                    grid = packet.grid
-                    if grid is not None and grid.found and grid.warped is not None:
-                        orientation_grids = read_all_orientations(
-                            grid.warped,
-                            rows=grid.rows,
-                            cols=grid.cols,
-                            cell_px=grid.cell_px,
-                        )
-                with timer.stage("search"):
-                    if orientation_grids is not None:
-                        if self.words:
-                            packet.search = search_with_orientation(
-                                orientation_grids,
-                                self.words,
-                                tolerant=cfg.tolerant_search,
-                            )
-                            packet.letters = next(
-                                item
-                                for item in orientation_grids
-                                if item.rotation_deg == packet.search.orientation_deg
-                            )
-                        else:
-                            packet.letters = orientation_grids[0]
                 self._last_packet = packet
 
                 info = self._hud_info()
@@ -207,8 +193,10 @@ class LiveLoop:
 
                 if action.reset_stats:
                     self.recorder.reset()
+                    self.tracking.reset()
+                    self.ar_projector.reset()
                     self._last_frame_total_ms = None
-                    self._set_status("Timing stats reset")
+                    self._set_status("Timing stats, tracking and AR cache reset")
                 else:
                     timings = timer.snapshot()
                     packet.timings_ms = timings
@@ -254,8 +242,10 @@ class LiveLoop:
             self._safe_snapshot(self._last_packet)
         if action.reset_stats:
             self.recorder.reset()
+            self.tracking.reset()
+            self.ar_projector.reset()
             self._last_frame_total_ms = None
-            self._set_status("Timing stats reset")
+            self._set_status("Timing stats, tracking and AR cache reset")
         self._apply_toggles(action)
         return True
 
@@ -278,8 +268,10 @@ class LiveLoop:
             self._set_status(f"Threshold -> {self._threshold_mode}")
 
     def _view_for(self, packet: FramePacket):
-        """Raw frame normally; debug view (preprocessed binary/gray + grid overlay) when toggled."""
+        """AR-projected live frame normally; debug view (binary/gray + grid + KLT) when toggled."""
         if not self._debug:
+            if packet.ar is not None and packet.ar.projected:
+                return packet.ar.frame
             return packet.raw
         image = packet.binary if packet.binary is not None else packet.gray
         if image is None:
@@ -290,6 +282,8 @@ class LiveLoop:
             view = image
         if packet.grid is not None and packet.grid.found:
             view = draw_grid_overlay(view, packet.grid)
+        if packet.tracking is not None:
+            view = draw_tracking_overlay(view, packet.tracking)
         return view
 
     # ------------------------------------------------------------------- HUD
@@ -319,28 +313,54 @@ class LiveLoop:
             debug=self._debug,
             state_label=self._state_label(),
             status_message=self._active_status(),
+            word_statuses=self._word_statuses(self._last_packet),
+            bar_state_label=self.tracking.state.value,
         )
+
+    def _word_statuses(
+        self, packet: FramePacket | None
+    ) -> tuple[tuple[str, tuple[int, int, int], str], ...]:
+        """Build bottom status-bar chips (found in line colour, doubt amber, missing muted)."""
+        if packet is not None and packet.search is not None:
+            colors = packet.ar.word_colors if packet.ar is not None else {}
+            chips: list[tuple[str, tuple[int, int, int], str]] = []
+            for idx, item in enumerate(packet.search.words):
+                if item.found and item.doubt:
+                    col = colors.get(item.word, word_color(idx, found=True, doubt=True))
+                    chips.append((f"{item.word}?", col, "doubt"))
+                elif item.found:
+                    col = colors.get(item.word, word_color(idx, found=True, doubt=False))
+                    chips.append((item.word, col, "found"))
+                else:
+                    chips.append((item.word, MISSING_COLOR_BGR, "missing"))
+            return tuple(chips)
+        if self.words:
+            # Words loaded, not searched yet (e.g. SEARCH/LOCK/READ).
+            return tuple((word, MISSING_COLOR_BGR, "missing") for word in self.words)
+        return ()
 
     def _state_label(self) -> str:
         packet = self._last_packet
+        tracking = packet.tracking if packet is not None else None
+        state = tracking.state if tracking is not None else self.tracking.state
         grid = packet.grid if packet is not None else None
-        if grid is not None and grid.found:
-            letters = packet.letters if packet is not None else None
-            search = packet.search if packet is not None else None
-            if search is not None:
-                label = (
-                    f"T3 {grid.rows}x{grid.cols} "
-                    f"{search.found_count}/{search.total_words}w"
-                )
-                if search.doubtful_count:
-                    label += f" ({search.doubtful_count} doubt)"
-                if search.orientation_deg:
-                    label += f" rot{search.orientation_deg}"
-                return label
-            if letters is not None:
-                return f"T3 {grid.rows}x{grid.cols}"
-            return f"T2 {grid.rows}x{grid.cols}"
-        return "T2 NO GRID"
+        prefix = f"T4 {state.value}"
+        if state == TrackerState.LOST:
+            return prefix
+        if grid is None or not grid.found:
+            return f"{prefix} NO GRID"
+        label = f"{prefix} {grid.rows}x{grid.cols}"
+        if state == TrackerState.READ and tracking is not None:
+            required = max(1, int(tracking.votes_required))
+            shown = max(0, min(int(tracking.vote_frames), required))
+            label += f" {shown}/{required}v"
+        if packet is not None and packet.search is not None:
+            label += f" {packet.search.found_count}/{packet.search.total_words}w"
+            if packet.search.doubtful_count:
+                label += f" ({packet.search.doubtful_count} doubt)"
+            if packet.search.orientation_deg:
+                label += f" rot{packet.search.orientation_deg}"
+        return label
 
     def _filter_label(self) -> str:
         if self._filter_name in ("gaussian", "median"):
@@ -400,6 +420,14 @@ class LiveLoop:
             "grid_cell_px": cfg.grid_cell_px,
             "tolerant_search": cfg.tolerant_search,
             "words_path": cfg.words_path,
+            "vote_frames": cfg.vote_frames,
+            "redetect_interval": cfg.redetect_interval,
+            "blur_threshold": cfg.blur_threshold,
+            "stable_motion_px": cfg.stable_motion_px,
+            "verify_every": cfg.verify_every,
+            "smooth_pose": cfg.smooth_pose,
+            "smooth_alpha": cfg.smooth_alpha,
+            "occlusion_mask": cfg.occlusion_mask,
         }
 
     # ---------------------------------------------------------- cleanup/logs

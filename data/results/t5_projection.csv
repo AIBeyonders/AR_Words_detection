@@ -1,0 +1,15 @@
+case,source_kind,mirror,grid_found,rows,cols,words_found,doubt_words,total_words,projected,round_trip_reproj_px,gt_corner_reproj_err_px,occluded_fraction
+frontal_even_near,synthetic_scene,False,True,10,10,8,0,9,True,0.0,0.3737,0.0
+frontal_even_far,synthetic_scene,False,True,10,10,8,0,9,True,0.0,0.4139,0.0
+rotated_plus20,synthetic_scene,False,True,10,10,8,0,9,True,0.0,0.2372,0.0
+rotated_minus30,synthetic_scene,False,True,10,10,8,0,9,True,0.0,0.2991,0.0
+rotated_90,synthetic_scene,False,True,10,10,8,0,9,True,0.0,0.5165,0.0
+perspective_tilt_35,synthetic_scene,False,True,10,10,8,0,9,True,0.0,0.2497,0.0
+dim_lighting,synthetic_scene,False,True,10,10,8,0,9,True,0.0,0.5284,0.0
+side_light_half_shadow,synthetic_scene,False,True,10,10,8,0,9,True,0.0,0.5232,0.0
+mixed_warm_lighting,synthetic_scene,False,True,10,10,8,0,9,True,0.0,0.2554,0.0
+motion_blur,synthetic_scene,False,True,10,10,0,0,9,False,,,0.0
+frontal_even_near_mirror,synthetic_scene,True,True,10,10,8,0,9,True,0.0,0.3737,0.0
+perspective_tilt_35_mirror,synthetic_scene,True,True,10,10,8,0,9,True,0.0,0.2497,0.0
+example_1,provided_example,False,True,10,10,8,0,9,True,0.0,,0.0
+example_2,provided_photo_no_gt,False,True,12,12,8,0,9,True,0.0,,0.0

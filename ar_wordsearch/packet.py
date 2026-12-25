@@ -9,8 +9,10 @@ import numpy as np
 
 if TYPE_CHECKING:
     from .grid import GridDetection
+    from .overlay import ARProjectionResult
     from .reader import LetterGrid
     from .search import SearchResult
+    from .tracking import TrackingInfo
 
 
 @dataclass
@@ -50,6 +52,12 @@ class FramePacket:
     search:
         T3 ``SearchResult`` for the loaded word list (``None`` until the search
         stage runs or when no grid/words were provided).
+    tracking:
+        T4 ``TrackingInfo`` diagnostics for the current state-machine step
+        (``None`` until T4 tracking runs).
+    ar:
+        T5 ``ARProjectionResult`` containing projected overlay diagnostics
+        (``None`` until T5 projection runs).
     """
 
     raw: np.ndarray
@@ -64,3 +72,5 @@ class FramePacket:
     grid: "GridDetection | None" = None
     letters: "LetterGrid | None" = None
     search: "SearchResult | None" = None
+    tracking: "TrackingInfo | None" = None
+    ar: "ARProjectionResult | None" = None

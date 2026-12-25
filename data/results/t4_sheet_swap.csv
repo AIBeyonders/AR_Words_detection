@@ -1,0 +1,5 @@
+scenario,frames,sheet_a_size,sheet_b_size,sheet_replaced_events,sheet_replaced_detected,lost_events,search_runs,final_state,final_rows,final_cols,final_rotation_deg,final_reader_acc,final_words_found,final_total_words,frames_to_relock
+unchanged_60,60,10x10,10x10,0,False,0,1,TRACK,10,10,0,1.0,8,9,
+swap_10x10_to_12x12,50,10x10,12x12,1,True,0,2,TRACK,12,12,0,1.0,9,9,4
+swap_same_size_10x10,50,10x10,10x10,1,True,1,2,TRACK,10,10,0,1.0,7,7,6
+swap_rotate_90,50,10x10,10x10,1,True,1,2,TRACK,10,10,90,1.0,8,9,6

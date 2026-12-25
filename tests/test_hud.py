@@ -53,3 +53,24 @@ def test_render_hud_tiny_and_odd_sizes_do_not_crash():
         frame = np.zeros(shape, dtype=np.uint8)
         out = render_hud(frame, HudInfo(status_message="Saved", paused=True))
         assert out.shape == shape
+
+
+def test_render_hud_bottom_status_bar_draws_word_chips():
+    frame = np.full((360, 640, 3), 220, dtype=np.uint8)
+    before = frame.copy()
+    info = HudInfo(
+        fps_median=24.0,
+        state_label="T4 TRACK 10x10 2/3w",
+        bar_state_label="TRACK",
+        word_statuses=(
+            ("CAMERA", (255, 215, 45), "found"),
+            ("KERNEL?", (0, 145, 255), "doubt"),
+            ("ROBOT", (105, 105, 195), "missing"),
+        ),
+        status_message="Saved snap",
+    )
+    out = render_hud(frame, info)
+    np.testing.assert_array_equal(frame, before)
+    assert out.shape == frame.shape
+    # Bottom status bar darkens the lower strip.
+    assert float(out[-20:, :, :].mean()) < float(before[-20:, :, :].mean()) - 50.0

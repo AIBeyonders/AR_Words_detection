@@ -698,30 +698,34 @@ def _failure(
     )
 
 
-def _build_detection(
+def _detection_from_corners(
     *,
-    gray: np.ndarray,
-    quad_detect: np.ndarray,
+    raw_gray: np.ndarray,
+    corners: np.ndarray,
     rows: int,
     cols: int,
+    cell_px: int,
     score: float,
     candidates_considered: int,
-    detect_scale: float,
-    raw_gray: np.ndarray,
-    cell_px: int,
-    refine: bool,
+    corners_refined: bool,
+    order: bool = True,
 ) -> GridDetection:
-    height, width = gray.shape[:2]
-    corners = (np.asarray(quad_detect, dtype=np.float64) + 0.5) / float(detect_scale) - 0.5
-    corners[:, 0] = np.clip(corners[:, 0], 0.0, width - 1.0)
-    corners[:, 1] = np.clip(corners[:, 1], 0.0, height - 1.0)
-    corners = order_quad_points(corners)
-    corners_refined = False
-    if refine:
-        refined, applied, _mad = _refine_corners_impl(raw_gray, corners)
-        if applied:
-            corners = order_quad_points(refined)
-            corners_refined = True
+    """Build a complete :class:`GridDetection` from four full-res corners.
+
+    Shared by T2 :func:`detect_grid` and T4 pose tracking (:func:`grid_from_corners`).
+    When ``order`` is true the corners are sorted into geometric ``TL,TR,BR,BL``
+    order; tracking passes ordered source corners to keep correspondence when the
+    page rotates across the 45-degree ordering boundary.
+    """
+    height, width = raw_gray.shape[:2]
+    quad = np.asarray(corners, dtype=np.float64).reshape(-1, 2)
+    if quad.shape != (4, 2) or not np.all(np.isfinite(quad)):
+        return _failure(score=0.0, candidates_considered=candidates_considered)
+    if order:
+        quad = order_quad_points(quad)
+    quad = quad.copy()
+    quad[:, 0] = np.clip(quad[:, 0], 0.0, width - 1.0)
+    quad[:, 1] = np.clip(quad[:, 1], 0.0, height - 1.0)
 
     rect_width = int(cols * cell_px)
     rect_height = int(rows * cell_px)
@@ -730,7 +734,7 @@ def _build_detection(
         dtype=np.float32,
     )
     homography = cv2.getPerspectiveTransform(
-        corners.astype(np.float32), destination
+        quad.astype(np.float32), destination
     ).astype(np.float64)
     if not np.all(np.isfinite(homography)) or abs(float(homography[2, 2])) < 1e-12:
         return _failure(score=0.0, candidates_considered=candidates_considered)
@@ -787,10 +791,10 @@ def _build_detection(
             )
             index += 1
 
-    detection = GridDetection(
+    return GridDetection(
         found=True,
         reason="ok",
-        corners=corners,
+        corners=quad,
         rows=int(rows),
         cols=int(cols),
         homography=homography,
@@ -800,9 +804,85 @@ def _build_detection(
         cells=tuple(cells),
         score=float(score),
         candidates_considered=int(candidates_considered),
-        corners_refined=corners_refined,
+        corners_refined=bool(corners_refined),
     )
-    return detection
+
+
+def grid_from_corners(
+    raw_gray: np.ndarray,
+    corners: np.ndarray,
+    *,
+    rows: int,
+    cols: int,
+    cell_px: int = DEFAULT_GRID_CELL_PX,
+    score: float = 1.0,
+    corners_refined: bool = True,
+    order: bool = True,
+) -> GridDetection:
+    """Rectify a known grid quad into a full :class:`GridDetection` (T4 tracking).
+
+    ``raw_gray`` is the full-resolution pre-denoise grayscale used for the
+    perspective warp (same convention as :func:`detect_grid`).  ``corners`` are
+    the four grid-frame corners in source coordinates; with ``order=True`` they
+    are ordered geometrically ``TL,TR,BR,BL``.  Pose tracking passes
+    ``order=False`` to preserve tracked corner correspondence.  Returns a
+    ``found=False`` detection if the quad cannot define a valid homography.
+    """
+    image = _validate_grayscale(raw_gray, "raw_gray")
+    if not isinstance(rows, (int, np.integer)) or int(rows) < 2:
+        raise ValueError(f"rows must be an integer >= 2, got {rows}")
+    if not isinstance(cols, (int, np.integer)) or int(cols) < 2:
+        raise ValueError(f"cols must be an integer >= 2, got {cols}")
+    if not isinstance(cell_px, (int, np.integer)) or int(cell_px) <= 0:
+        raise ValueError(f"cell_px must be a positive integer, got {cell_px}")
+    return _detection_from_corners(
+        raw_gray=image,
+        corners=np.asarray(corners, dtype=np.float64),
+        rows=int(rows),
+        cols=int(cols),
+        cell_px=int(cell_px),
+        score=float(score),
+        candidates_considered=1,
+        corners_refined=bool(corners_refined),
+        order=bool(order),
+    )
+
+
+def _build_detection(
+    *,
+    gray: np.ndarray,
+    quad_detect: np.ndarray,
+    rows: int,
+    cols: int,
+    score: float,
+    candidates_considered: int,
+    detect_scale: float,
+    raw_gray: np.ndarray,
+    cell_px: int,
+    refine: bool,
+) -> GridDetection:
+    height, width = gray.shape[:2]
+    corners = (np.asarray(quad_detect, dtype=np.float64) + 0.5) / float(detect_scale) - 0.5
+    corners[:, 0] = np.clip(corners[:, 0], 0.0, width - 1.0)
+    corners[:, 1] = np.clip(corners[:, 1], 0.0, height - 1.0)
+    corners = order_quad_points(corners)
+    corners_refined = False
+    if refine:
+        refined, applied, _mad = _refine_corners_impl(raw_gray, corners)
+        if applied:
+            corners = order_quad_points(refined)
+            corners_refined = True
+    return _detection_from_corners(
+        raw_gray=raw_gray,
+        corners=corners,
+        rows=rows,
+        cols=cols,
+        cell_px=cell_px,
+        score=score,
+        candidates_considered=candidates_considered,
+        corners_refined=corners_refined,
+        order=True,
+    )
 
 
 def detect_grid(

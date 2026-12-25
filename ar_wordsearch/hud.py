@@ -29,8 +29,12 @@ class HudInfo:
     threshold_label: str = ""
     paused: bool = False
     debug: bool = False
-    state_label: str = "T2"
+    state_label: str = "T5"
     status_message: str | None = None
+    # T5 bottom status bar: tuple of (display_text, BGR color, status_kind)
+    # where status_kind in {"found", "doubt", "missing"}.
+    word_statuses: tuple[tuple[str, tuple[int, int, int], str], ...] = ()
+    bar_state_label: str | None = None
 
 
 def _fit_scale(text: str, max_width: int, scale: float, thickness: int = 1) -> float:
@@ -128,16 +132,91 @@ def render_hud(frame: np.ndarray, info: HudInfo) -> np.ndarray:
         if y2 is not None and w >= 240:
             _put_text_fit(out, line2, (margin, y2), max_width=max_text_w, scale=scale2, color=HUD_MUTED)
 
+    # T5 bottom status bar: found words in line colours, missing words muted,
+    # current state and FPS directly on the live frame.
+    status_bar_h = 0
+    if info.word_statuses and h >= 72 and w >= 160:
+        bar_scale = 0.42 if small else 0.50
+        bar_thick = 1
+        pad_x = 10
+        chip_gap = 8
+        line_h = 18 if small else 24
+        prefix_text = f"{info.bar_state_label or info.state_label} | FPS {fps_med}"
+        prefix_w, _ = cv2.getTextSize(prefix_text, _FONT, bar_scale, bar_thick)[0]
+        cur_x = margin + prefix_w + 16
+        rows_layout: list[list[tuple[str, tuple[int, int, int], str, int, int]]] = [[]]
+        for word_text, color_bgr, kind in info.word_statuses:
+            tw = cv2.getTextSize(word_text, _FONT, bar_scale, bar_thick)[0][0]
+            chip_w = tw + (18 if not small else 14)
+            if cur_x + chip_w > w - margin and rows_layout[-1]:
+                if len(rows_layout) >= 2:
+                    # Keep bar compact (at most 2 rows) and shrink only if needed.
+                    break
+                rows_layout.append([])
+                cur_x = margin
+            rows_layout[-1].append((word_text, color_bgr, kind, cur_x, chip_w))
+            cur_x += chip_w + chip_gap
+        status_bar_h = len(rows_layout) * line_h + 10
+        y_top = max(strip_h, h - status_bar_h)
+        _blend_rect(out, 0, y_top, w, h, HUD_BG, 0.80)
+        cv2.line(out, (0, y_top), (w - 1, y_top), HUD_BORDER, 1)
+        first_baseline = y_top + 6 + (12 if small else 15)
+        state_col = HUD_GOOD
+        if info.fps_median is not None and info.fps_median < 15.0:
+            state_col = HUD_WARN
+        cv2.putText(
+            out,
+            prefix_text,
+            (margin, first_baseline),
+            _FONT,
+            bar_scale,
+            state_col,
+            bar_thick,
+            cv2.LINE_AA,
+        )
+        for row_idx, chips in enumerate(rows_layout):
+            baseline = first_baseline + row_idx * line_h
+            for word_text, color_bgr, kind, cx, cw in chips:
+                swatch_r = 4 if not small else 3
+                swatch_x = cx + swatch_r + 1
+                swatch_y = baseline - (5 if not small else 4)
+                if kind == "missing":
+                    cv2.line(
+                        out,
+                        (cx, swatch_y),
+                        (cx + cw - 4, swatch_y),
+                        (90, 90, 145),
+                        1,
+                        cv2.LINE_AA,
+                    )
+                    text_col = color_bgr
+                else:
+                    cv2.circle(out, (swatch_x, swatch_y), swatch_r, color_bgr, -1, cv2.LINE_AA)
+                    if kind == "doubt":
+                        cv2.circle(out, (swatch_x, swatch_y), swatch_r + 1, HUD_TEXT, 1, cv2.LINE_AA)
+                    text_col = color_bgr
+                cv2.putText(
+                    out,
+                    word_text,
+                    (cx + swatch_r * 2 + 5, baseline),
+                    _FONT,
+                    bar_scale,
+                    text_col,
+                    bar_thick,
+                    cv2.LINE_AA,
+                )
+
     if info.status_message and h >= 40:
         sc = _fit_scale(info.status_message, max_text_w, 0.5, 1)
         (_, th), base = cv2.getTextSize(info.status_message, _FONT, sc, 1)
         box_h = th + base + 12
-        y0 = max(strip_h, h - box_h)
-        _blend_rect(out, 0, y0, w, h, HUD_BG, 0.72)
+        y_end = max(strip_h, h - status_bar_h)
+        y0 = max(strip_h, y_end - box_h)
+        _blend_rect(out, 0, y0, w, y_end, HUD_BG, 0.72)
         _put_text_fit(
             out,
             info.status_message,
-            (margin, h - base - 5),
+            (margin, y_end - base - 5),
             max_width=max_text_w,
             scale=0.5,
             color=HUD_GOOD,

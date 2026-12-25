@@ -107,7 +107,9 @@ def test_headless_run_processes_folder_and_records_stages(tmp_path: Path):
     assert loop._last_packet.binary is not None  # Phase 3: thresholding is active
     assert loop._last_packet.grid is not None   # T2: grid detection ran
     assert loop._last_packet.grid.found is False  # blank frames -> no grid
-    assert loop._hud_info().state_label == "T2 NO GRID"
+    assert loop._last_packet.tracking is not None
+    assert loop._last_packet.tracking.state.value == "SEARCH"
+    assert loop._hud_info().state_label == "T4 SEARCH NO GRID"
 
     # Source is released at the end of run().
     with pytest.raises(VideoSourceError):
@@ -352,29 +354,45 @@ def test_pipeline_detects_grid_updates_hud_and_draws_debug_overlay(
     assert packet is not None and packet.grid is not None
     assert packet.grid.found is True
     assert (packet.grid.rows, packet.grid.cols) == (4, 6)
-    assert loop._hud_info().state_label == "T3 4x6"
+    assert loop._hud_info().state_label == "T4 SEARCH 4x6"
     assert len(shown) == 1
-    # Debug view renders the binary mask plus the drawn grid overlay.
+    # Debug view renders the binary mask plus the drawn grid and tracking overlays.
     debug_view = loop._view_for(packet)
     assert debug_view.ndim == 3
     assert debug_view.shape[2] == 3
     assert "detect" in loop.recorder.overall_summary().stages_ms
 
 
-# ------------------------------------------------------------ T3 integration
+# ------------------------------------------------------------ T3/T4 integration
+def _write_static_grid_sequence(
+    folder: Path,
+    count: int = 5,
+    *,
+    rows: int = 4,
+    cols: int = 6,
+    letters: list[str] | None = None,
+) -> None:
+    folder.mkdir(parents=True, exist_ok=True)
+    first = folder / "00.png"
+    _write_grid_frame(first, rows=rows, cols=cols, letters=letters)
+    raw = first.read_bytes()
+    for index in range(1, count):
+        (folder / f"{index:02d}.png").write_bytes(raw)
+
+
 def test_pipeline_reads_letters_and_searches_words_with_orientation(
     tmp_path: Path, fake_display
 ):
     keys, _shown = fake_display
     frames_dir = tmp_path / "frames"
-    frames_dir.mkdir()
-    _write_grid_frame(
-        frames_dir / "00.png",
+    _write_static_grid_sequence(
+        frames_dir,
+        count=6,
         letters=["CATDOG", "ABCDEF", "GHIJKL", "MNOPQR"],
     )
     words = tmp_path / "words.txt"
     words.write_text("CAT\nDOG\nABCDEF\nNOPE\n", encoding="utf-8")
-    keys[:] = [ord("q")]
+    keys[:] = [-1, -1, -1, -1, -1, ord("q")]
 
     cfg = RuntimeConfig(
         source=str(frames_dir),
@@ -384,10 +402,13 @@ def test_pipeline_reads_letters_and_searches_words_with_orientation(
     )
     loop = LiveLoop(cfg, display=True)
     assert loop.words == ("CAT", "DOG", "ABCDEF", "NOPE")
-    assert loop.run() == 1
+    assert loop.run() == 6
 
     packet = loop._last_packet
     assert packet is not None and packet.grid is not None
+    assert packet.tracking is not None and packet.tracking.state.value == "TRACK"
+    assert loop.tracking.full_detection_count == 1
+    assert loop.tracking.search_run_count == 1
     assert packet.letters is not None
     assert packet.letters.rotation_deg == 0
     assert packet.letters.letter_rows == [
@@ -401,12 +422,26 @@ def test_pipeline_reads_letters_and_searches_words_with_orientation(
     assert (packet.search.total_words, packet.search.found_count) == (4, 3)
     assert packet.search.word("CAT").cells == ((0, 0), (0, 1), (0, 2))
     assert packet.search.word("NOPE").found is False
-    assert loop._hud_info().state_label == "T3 4x6 3/4w"
+    assert loop._hud_info().state_label == "T4 TRACK 4x6 3/4w"
 
     stages = loop.recorder.overall_summary().stages_ms
-    assert {"letters", "search"}.issubset(stages)
-    assert loop._snapshot_config()["words_path"] == str(words)
-    assert loop._snapshot_config()["tolerant_search"] is True
+    assert {"track", "detect", "letters", "search", "ar"}.issubset(stages)
+    assert packet.ar is not None and packet.ar.projected is True
+    assert loop.ar_projector.cache.redraw_count == 1
+    assert loop.ar_projector.cache.cache_hit_count >= 1
+    view = loop._view_for(packet)
+    assert not np.array_equal(view, packet.raw)  # AR lines drawn on live frame
+    snap_cfg = loop._snapshot_config()
+    assert snap_cfg["words_path"] == str(words)
+    assert snap_cfg["tolerant_search"] is True
+    assert snap_cfg["vote_frames"] == cfg.vote_frames
+    assert snap_cfg["redetect_interval"] == cfg.redetect_interval
+    assert snap_cfg["blur_threshold"] == cfg.blur_threshold
+    assert snap_cfg["stable_motion_px"] == cfg.stable_motion_px
+    assert snap_cfg["verify_every"] == cfg.verify_every
+    assert snap_cfg["smooth_pose"] == cfg.smooth_pose
+    assert snap_cfg["smooth_alpha"] == cfg.smooth_alpha
+    assert snap_cfg["occlusion_mask"] == cfg.occlusion_mask
 
 
 def test_pipeline_without_words_still_reads_letters_but_skips_search(
@@ -414,30 +449,37 @@ def test_pipeline_without_words_still_reads_letters_but_skips_search(
 ):
     keys, _shown = fake_display
     frames_dir = tmp_path / "frames"
-    frames_dir.mkdir()
-    _write_grid_frame(frames_dir / "00.png", letters=["CATDOG", "ABCDEF", "GHIJKL", "MNOPQR"])
-    keys[:] = [ord("q")]
+    _write_static_grid_sequence(
+        frames_dir,
+        count=5,
+        letters=["CATDOG", "ABCDEF", "GHIJKL", "MNOPQR"],
+    )
+    keys[:] = [-1, -1, -1, -1, ord("q")]
 
     cfg = RuntimeConfig(source=str(frames_dir), loop=False, snapshot_dir=str(tmp_path / "snaps"))
     loop = LiveLoop(cfg, display=True)
     assert loop.words == ()
-    assert loop.run() == 1
+    assert loop.run() == 5
 
     packet = loop._last_packet
     assert packet is not None
+    assert packet.tracking is not None and packet.tracking.state.value == "TRACK"
     assert packet.letters is not None and packet.letters.letter_rows[0] == "CATDOG"
     assert packet.search is None
-    assert loop._hud_info().state_label == "T3 4x6"
+    assert loop._hud_info().state_label == "T4 TRACK 4x6"
 
 
 def test_pipeline_no_tolerant_disables_tolerant_search(tmp_path: Path, fake_display):
     keys, _shown = fake_display
     frames_dir = tmp_path / "frames"
-    frames_dir.mkdir()
-    _write_grid_frame(frames_dir / "00.png", letters=["CATDOG", "ABCDEF", "GHIJKL", "MNOPQR"])
+    _write_static_grid_sequence(
+        frames_dir,
+        count=5,
+        letters=["CATDOG", "ABCDEF", "GHIJKL", "MNOPQR"],
+    )
     words = tmp_path / "words.txt"
     words.write_text("CAT\nNOPE\n", encoding="utf-8")
-    keys[:] = [ord("q")]
+    keys[:] = [-1, -1, -1, -1, ord("q")]
 
     cfg = RuntimeConfig(
         source=str(frames_dir),
@@ -447,9 +489,39 @@ def test_pipeline_no_tolerant_disables_tolerant_search(tmp_path: Path, fake_disp
         snapshot_dir=str(tmp_path / "snaps"),
     )
     loop = LiveLoop(cfg, display=True)
-    assert loop.run() == 1
+    assert loop.run() == 5
     packet = loop._last_packet
     assert packet is not None and packet.search is not None
     assert packet.search.tolerant_enabled is False
     assert packet.search.found_count == 1
     assert loop._snapshot_config()["tolerant_search"] is False
+
+
+def test_pipeline_frame0_defers_letters_and_search_until_locked_and_voted(
+    tmp_path: Path, fake_display
+):
+    keys, _shown = fake_display
+    frames_dir = tmp_path / "frames"
+    frames_dir.mkdir()
+    _write_grid_frame(
+        frames_dir / "00.png",
+        letters=["CATDOG", "ABCDEF", "GHIJKL", "MNOPQR"],
+    )
+    words = tmp_path / "words.txt"
+    words.write_text("CAT\n", encoding="utf-8")
+    keys[:] = [ord("q")]
+
+    cfg = RuntimeConfig(
+        source=str(frames_dir),
+        words_path=str(words),
+        loop=False,
+        snapshot_dir=str(tmp_path / "snaps"),
+    )
+    loop = LiveLoop(cfg, display=True)
+    assert loop.run() == 1
+    packet = loop._last_packet
+    assert packet is not None and packet.grid is not None and packet.grid.found is True
+    assert packet.tracking is not None and packet.tracking.state.value == "SEARCH"
+    assert packet.letters is None
+    assert packet.search is None
+    assert loop._hud_info().state_label == "T4 SEARCH 4x6"

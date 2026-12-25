@@ -1,0 +1,16 @@
+scenario,enabled,min_alpha,frames,jitter_mean_px,jitter_reduction_pct,mean_lag_px,max_lag_px,jump_snap_err_px
+static_jitter,False,1.0,60,2.0299,0.0,0.0,0.0,0.0
+static_jitter,True,0.2,60,0.3524,82.64,1.1707,2.0517,0.0
+static_jitter,True,0.35,60,0.5991,70.48,0.976,1.7222,0.0
+static_jitter,True,0.5,60,0.8667,57.3,0.7807,1.3464,0.0
+static_jitter,True,0.7,60,1.2691,37.48,0.5028,0.82,0.0
+pan_smooth,False,1.0,60,8.3168,0.0,0.0,0.0,0.0
+pan_smooth,True,0.2,60,8.112,0.0,4.6509,4.9526,0.0
+pan_smooth,True,0.35,60,8.1495,0.0,3.9467,4.1373,0.0
+pan_smooth,True,0.5,60,8.1873,0.0,3.1716,3.3346,0.0
+pan_smooth,True,0.7,60,8.2362,0.0,2.0555,2.3361,0.0
+fast_jump,False,1.0,30,4.3103,0.0,0.0,0.0,0.0
+fast_jump,True,0.2,30,4.3103,0.0,0.0,0.0,0.0
+fast_jump,True,0.35,30,4.3103,0.0,0.0,0.0,0.0
+fast_jump,True,0.5,30,4.3103,0.0,0.0,0.0,0.0
+fast_jump,True,0.7,30,4.3103,0.0,0.0,0.0,0.0

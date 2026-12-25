@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Sequence
@@ -27,6 +28,23 @@ DEFAULT_BILATERAL_SIGMA_SPACE = 50.0
 DEFAULT_THRESHOLD_MODE = "adaptive"
 DEFAULT_BLOCK_SIZE = 51
 DEFAULT_ADAPTIVE_C = 10.0
+
+# Tracking, stabilization and robustness (T4).
+DEFAULT_VOTE_FRAMES = 3
+DEFAULT_REDETECT_INTERVAL = 15
+# Directional normalized-sharpness threshold (focus_score, contrast invariant,
+# half-resolution rectified grid). Calibrated on the T4 synthetic sequences:
+# clean/lighting/degraded/scene grids score >= ~1.6, mild L=5 blur >= ~1.3,
+# heavy motion blur L>=11 scores <= ~1.15 and snap_10 motion blur ~0.68.
+DEFAULT_BLUR_THRESHOLD = 1.25
+DEFAULT_STABLE_MOTION_PX = 2.0
+DEFAULT_VERIFY_EVERY = 5
+MIN_REDETECT_INTERVAL = 5  # <= 20% full detections in steady state (1/5)
+
+# AR projection, smoothing and occlusion masking (T5).
+DEFAULT_SMOOTH_POSE = True
+DEFAULT_SMOOTH_ALPHA = 0.35
+DEFAULT_OCCLUSION_MASK = True
 
 FILTER_CHOICES = ("none", "gaussian", "median", "bilateral")
 THRESHOLD_CHOICES = ("otsu", "adaptive")
@@ -82,6 +100,29 @@ def _downscale(value: str) -> float:
     return fvalue
 
 
+def _positive_float(value: str) -> float:
+    try:
+        fvalue = float(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"expected a number, got {value!r}") from exc
+    if not (fvalue > 0.0) or not math.isfinite(fvalue):
+        raise argparse.ArgumentTypeError(f"expected a positive finite number, got {value!r}")
+    return fvalue
+
+
+def _redetect_interval(value: str) -> int:
+    try:
+        ivalue = int(value)
+    except ValueError as exc:
+        raise argparse.ArgumentTypeError(f"expected an integer, got {value!r}") from exc
+    if ivalue < MIN_REDETECT_INTERVAL:
+        raise argparse.ArgumentTypeError(
+            f"expected an integer >= {MIN_REDETECT_INTERVAL} "
+            f"(full detections must stay <= 20% of frames), got {ivalue}"
+        )
+    return ivalue
+
+
 def _existing_file(value: str) -> str:
     path = Path(value).expanduser()
     if not path.is_file():
@@ -120,6 +161,18 @@ class RuntimeConfig:
     # Letter recognition / word search (T3).
     tolerant_search: bool = True
 
+    # Tracking, temporal stability and robustness (T4).
+    vote_frames: int = DEFAULT_VOTE_FRAMES
+    redetect_interval: int = DEFAULT_REDETECT_INTERVAL
+    blur_threshold: float = DEFAULT_BLUR_THRESHOLD
+    stable_motion_px: float = DEFAULT_STABLE_MOTION_PX
+    verify_every: int = DEFAULT_VERIFY_EVERY
+
+    # AR projection, pose smoothing and occlusion masking (T5).
+    smooth_pose: bool = DEFAULT_SMOOTH_POSE
+    smooth_alpha: float = DEFAULT_SMOOTH_ALPHA
+    occlusion_mask: bool = DEFAULT_OCCLUSION_MASK
+
     # Runtime behaviour.
     debug: bool = False
     snapshot_dir: str = "data/snapshots/live"
@@ -151,6 +204,23 @@ class RuntimeConfig:
             )
         if self.max_frames is not None and self.max_frames <= 0:
             raise ValueError(f"max_frames must be positive or None, got {self.max_frames}")
+        if self.vote_frames < 1:
+            raise ValueError(f"vote_frames must be >= 1, got {self.vote_frames}")
+        if self.redetect_interval < MIN_REDETECT_INTERVAL:
+            raise ValueError(
+                f"redetect_interval must be >= {MIN_REDETECT_INTERVAL}, "
+                f"got {self.redetect_interval}"
+            )
+        if not (self.blur_threshold > 0.0):
+            raise ValueError(f"blur_threshold must be positive, got {self.blur_threshold}")
+        if not (self.stable_motion_px > 0.0):
+            raise ValueError(
+                f"stable_motion_px must be positive, got {self.stable_motion_px}"
+            )
+        if self.verify_every < 1:
+            raise ValueError(f"verify_every must be >= 1, got {self.verify_every}")
+        if not (0.0 < self.smooth_alpha <= 1.0) or not math.isfinite(self.smooth_alpha):
+            raise ValueError(f"smooth_alpha must be in (0, 1], got {self.smooth_alpha}")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -158,7 +228,9 @@ def build_parser() -> argparse.ArgumentParser:
         prog="python -m ar_wordsearch",
         description=(
             "Real-Time AR Word Search Solver (T1 preprocessing + T2 grid detection, "
-            "rectification and cell map + T3 letter recognition and word search)."
+            "rectification and cell map + T3 letter recognition and word search + "
+            "T4 tracking, temporal voting and robustness + T5 AR projection and "
+            "final integration)."
         ),
     )
     parser.add_argument(
@@ -228,6 +300,81 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
 
+    t4 = parser.add_argument_group("tracking and robustness (T4)")
+    t4.add_argument(
+        "--vote-frames",
+        type=_positive_int,
+        default=DEFAULT_VOTE_FRAMES,
+        metavar="N",
+        help=f"Frames of per-cell voting before reading completes (default: {DEFAULT_VOTE_FRAMES}).",
+    )
+    t4.add_argument(
+        "--redetect-interval",
+        type=_redetect_interval,
+        default=DEFAULT_REDETECT_INTERVAL,
+        metavar="N",
+        help=(
+            "Frames between sparse full grid detections while tracking "
+            f"(>= {MIN_REDETECT_INTERVAL}; default: {DEFAULT_REDETECT_INTERVAL})."
+        ),
+    )
+    t4.add_argument(
+        "--blur-threshold",
+        type=_positive_float,
+        default=DEFAULT_BLUR_THRESHOLD,
+        metavar="SCORE",
+        help=(
+            "Minimum directional focus score required before reading "
+            f"(default: {DEFAULT_BLUR_THRESHOLD:g})."
+        ),
+    )
+    t4.add_argument(
+        "--stable-motion-px",
+        type=_positive_float,
+        default=DEFAULT_STABLE_MOTION_PX,
+        metavar="PX",
+        help=(
+            "Maximum per-frame corner motion accepted as stable "
+            f"(default: {DEFAULT_STABLE_MOTION_PX:g})."
+        ),
+    )
+    t4.add_argument(
+        "--verify-every",
+        type=_positive_int,
+        default=DEFAULT_VERIFY_EVERY,
+        metavar="N",
+        help=(
+            "Tracked frames between periodic letter/sheet verification reads "
+            f"(default: {DEFAULT_VERIFY_EVERY})."
+        ),
+    )
+
+    t5 = parser.add_argument_group("AR projection (T5)")
+    t5.add_argument(
+        "--no-smooth",
+        action="store_false",
+        dest="smooth_pose",
+        default=DEFAULT_SMOOTH_POSE,
+        help="Disable temporal pose smoothing on projected AR overlays.",
+    )
+    t5.add_argument(
+        "--smooth-alpha",
+        type=_downscale,
+        default=DEFAULT_SMOOTH_ALPHA,
+        metavar="A",
+        help=(
+            "Minimum EMA smoothing factor (0 < A <= 1) for low-motion pose jitter "
+            f"(default: {DEFAULT_SMOOTH_ALPHA:g})."
+        ),
+    )
+    t5.add_argument(
+        "--no-occlusion",
+        action="store_false",
+        dest="occlusion_mask",
+        default=DEFAULT_OCCLUSION_MASK,
+        help="Disable hand/pen occlusion masking on projected AR word lines.",
+    )
+
     run = parser.add_argument_group("runtime")
     run.add_argument("--debug", action="store_true",
                      help="Show preprocessed/debug view and extended HUD.")
@@ -265,6 +412,14 @@ def parse_args(argv: Sequence[str] | None = None) -> RuntimeConfig:
         mirror=args.mirror,
         grid_cell_px=args.grid_cell_px,
         tolerant_search=args.tolerant_search,
+        vote_frames=args.vote_frames,
+        redetect_interval=args.redetect_interval,
+        blur_threshold=args.blur_threshold,
+        stable_motion_px=args.stable_motion_px,
+        verify_every=args.verify_every,
+        smooth_pose=args.smooth_pose,
+        smooth_alpha=args.smooth_alpha,
+        occlusion_mask=args.occlusion_mask,
         debug=args.debug,
         snapshot_dir=args.snapshot_dir,
         max_frames=args.max_frames,

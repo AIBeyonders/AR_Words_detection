@@ -1,0 +1,6 @@
+sequence,source_kind,frames,expected_rows,expected_cols,states_visited,full_detections,full_detection_pct,search_runs,reads,verifies,final_state,reader_acc,exact_words_found,doubt_words,total_words,corner_err_mean_px,corner_err_max_px,mean_reproj_err_px
+frontal_even_near,synthetic_scene,60,10,10,SEARCH->LOCK->READ->TRACK,4,6.67,1,14,11,TRACK,1.0,8,0,9,0.374,0.374,0.0
+rotated_90,synthetic_scene,60,10,10,SEARCH->LOCK->READ->TRACK,4,6.67,1,14,11,TRACK,1.0,8,0,9,0.517,0.517,0.0
+perspective_tilt_35,synthetic_scene,60,10,10,SEARCH->LOCK->READ->TRACK,4,6.67,1,14,11,TRACK,1.0,8,0,9,0.25,0.25,0.0
+side_light_half_shadow,synthetic_scene,60,10,10,SEARCH->LOCK->READ->TRACK,4,6.67,1,14,11,TRACK,1.0,8,0,9,0.523,0.523,0.0
+synth_12x12_static,synthetic_scene,60,12,12,SEARCH->LOCK->READ->TRACK,4,6.67,1,14,11,TRACK,1.0,9,0,9,3.021,3.021,0.0

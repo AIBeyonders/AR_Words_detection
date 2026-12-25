@@ -28,6 +28,14 @@ def test_defaults_and_camera_source_parsing():
     assert cfg.threshold_mode == "adaptive"
     assert cfg.grid_cell_px == 64
     assert cfg.tolerant_search is True
+    assert cfg.vote_frames == 3
+    assert cfg.redetect_interval == 15
+    assert cfg.blur_threshold == pytest.approx(1.25)
+    assert cfg.stable_motion_px == pytest.approx(2.0)
+    assert cfg.verify_every == 5
+    assert cfg.smooth_pose is True
+    assert cfg.smooth_alpha == pytest.approx(0.35)
+    assert cfg.occlusion_mask is True
     assert cfg.words_path is None
     assert cfg.loop is None
     assert cfg.no_display is False
@@ -56,6 +64,14 @@ def test_all_flags_parsed():
             "--clahe",
             "--downscale", "0.25",
             "--grid-cell-px", "96",
+            "--vote-frames", "4",
+            "--redetect-interval", "10",
+            "--blur-threshold", "1.4",
+            "--stable-motion-px", "3.5",
+            "--verify-every", "7",
+            "--no-smooth",
+            "--smooth-alpha", "0.5",
+            "--no-occlusion",
             "--mirror",
             "--debug",
             "--no-display",
@@ -77,6 +93,14 @@ def test_all_flags_parsed():
     assert cfg.clahe is True
     assert cfg.downscale == 0.25
     assert cfg.grid_cell_px == 96
+    assert cfg.vote_frames == 4
+    assert cfg.redetect_interval == 10
+    assert cfg.blur_threshold == pytest.approx(1.4)
+    assert cfg.stable_motion_px == pytest.approx(3.5)
+    assert cfg.verify_every == 7
+    assert cfg.smooth_pose is False
+    assert cfg.smooth_alpha == pytest.approx(0.5)
+    assert cfg.occlusion_mask is False
     assert cfg.mirror is True
     assert cfg.debug is True
     assert cfg.no_display is True
@@ -115,6 +139,14 @@ def test_words_file_validated(tmp_path: Path):
         ["--grid-cell-px", "8"],
         ["--grid-cell-px", "300"],
         ["--grid-cell-px", "abc"],
+        ["--vote-frames", "0"],
+        ["--redetect-interval", "4"],
+        ["--blur-threshold", "0"],
+        ["--blur-threshold", "nan"],
+        ["--stable-motion-px", "-1"],
+        ["--verify-every", "0"],
+        ["--smooth-alpha", "0"],
+        ["--smooth-alpha", "1.5"],
         ["--max-frames", "0"],
         ["--source", "0", "--fps", "30"],  # unknown flag must fail
     ],
@@ -140,6 +172,18 @@ def test_runtime_config_validate_rejects_bad_fields():
         RuntimeConfig(grid_cell_px=8).validate()
     with pytest.raises(ValueError, match="grid_cell_px"):
         RuntimeConfig(grid_cell_px=300).validate()
+    with pytest.raises(ValueError, match="vote_frames"):
+        RuntimeConfig(vote_frames=0).validate()
+    with pytest.raises(ValueError, match="redetect_interval"):
+        RuntimeConfig(redetect_interval=4).validate()
+    with pytest.raises(ValueError, match="blur_threshold"):
+        RuntimeConfig(blur_threshold=0.0).validate()
+    with pytest.raises(ValueError, match="stable_motion_px"):
+        RuntimeConfig(stable_motion_px=-0.5).validate()
+    with pytest.raises(ValueError, match="verify_every"):
+        RuntimeConfig(verify_every=0).validate()
+    with pytest.raises(ValueError, match="smooth_alpha"):
+        RuntimeConfig(smooth_alpha=0.0).validate()
     with pytest.raises(ValueError, match="max_frames"):
         RuntimeConfig(max_frames=0).validate()
 
@@ -165,6 +209,14 @@ def test_cli_help():
     assert "--words" in result.stdout
     assert "--threshold" in result.stdout
     assert "--grid-cell-px" in result.stdout
+    assert "--vote-frames" in result.stdout
+    assert "--redetect-interval" in result.stdout
+    assert "--blur-threshold" in result.stdout
+    assert "--stable-motion-px" in result.stdout
+    assert "--verify-every" in result.stdout
+    assert "--no-smooth" in result.stdout
+    assert "--smooth-alpha" in result.stdout
+    assert "--no-occlusion" in result.stdout
 
 
 def test_cli_smoke_on_image_folder(tmp_path: Path):
