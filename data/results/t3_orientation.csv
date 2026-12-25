@@ -1,0 +1,9 @@
+sheet_id,file,input_rotation_deg,expected_rotation_deg,selected_rotation_deg,orientation_correct,confidence_only_rotation_deg,confidence_only_correct,grid_found,detected_rows,detected_cols,total_words,expected_present_words,found_count,exact_found_count,doubtful_count,word_count_correct,decode_mismatches,trial_found_0,trial_found_90,trial_found_180,trial_found_270,trial_conf_0,trial_conf_90,trial_conf_180,trial_conf_270,selected_mean_confidence
+example_1_10x10,data/testdata/rectified/sheet10_clean.png,0,0,0,True,0,True,True,10,10,9,8,8,8,0,True,0,8,0,0,0,0.7527,0.3612,0.659,0.3597,0.7527
+example_1_10x10,data/testdata/rectified/sheet10_clean.png,90,90,90,True,90,True,True,10,10,9,8,8,8,0,True,0,0,8,0,0,0.3597,0.7527,0.3612,0.659,0.7527
+example_1_10x10,data/testdata/rectified/sheet10_clean.png,180,180,180,True,180,True,True,10,10,9,8,8,8,0,True,0,0,0,8,0,0.659,0.3597,0.7527,0.3612,0.7527
+example_1_10x10,data/testdata/rectified/sheet10_clean.png,270,270,270,True,270,True,True,10,10,9,8,8,8,0,True,0,0,0,0,8,0.3612,0.659,0.3597,0.7527,0.7527
+synth_12x12,data/testdata/rectified/sheet12_clean.png,0,0,0,True,0,True,True,12,12,9,9,9,9,0,True,0,9,0,0,0,0.9175,0.2798,0.7272,0.2728,0.9175
+synth_12x12,data/testdata/rectified/sheet12_clean.png,90,90,90,True,90,True,True,12,12,9,9,9,9,0,True,0,0,9,0,0,0.2728,0.9175,0.2798,0.7272,0.9175
+synth_12x12,data/testdata/rectified/sheet12_clean.png,180,180,180,True,180,True,True,12,12,9,9,9,9,0,True,0,0,0,9,0,0.7272,0.2728,0.9175,0.2798,0.9175
+synth_12x12,data/testdata/rectified/sheet12_clean.png,270,270,270,True,270,True,True,12,12,9,9,9,9,0,True,0,0,0,0,9,0.2798,0.7272,0.2728,0.9175,0.9175

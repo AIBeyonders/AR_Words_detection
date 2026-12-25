@@ -1,0 +1,114 @@
+{
+  "generated_at": "2026-12-25T04:33:13+00:00",
+  "task": "T2 — Grid Detection and Perspective Transform",
+  "detection_settings": {
+    "detect_scale": 0.5,
+    "detect_input": "pre-filter grayscale downscaled with INTER_AREA",
+    "grid_cell_px": 64,
+    "analysis_size": 320,
+    "min_grid_size": 3,
+    "max_grid_size": 24,
+    "corner_refinement": "sub-pixel gradient line fit (gate fallback to candidate quad)",
+    "rejection": "found=False, reason='no_grid' when no candidate passes row/col profile thresholds"
+  },
+  "sheet_sizes": {
+    "rows": 2,
+    "correct_size": 2,
+    "details": [
+      {
+        "sheet_id": "example_1_10x10",
+        "found": true,
+        "detected_rows": 10,
+        "detected_cols": 10,
+        "score": 0.8722170080276083,
+        "corner_err_mean_px": 0.7095450490827006,
+        "center_err_mean_px": 0.7216319701117011,
+        "notes": ""
+      },
+      {
+        "sheet_id": "synth_12x12",
+        "found": true,
+        "detected_rows": 12,
+        "detected_cols": 12,
+        "score": 0.8560821708243493,
+        "corner_err_mean_px": 4.33833881792652,
+        "center_err_mean_px": 2.6774982677299124,
+        "notes": "T1 canonical render clips the centered 11px synthetic frame stroke: visible frame inner edge is ~2.5px before grid_inner_bbox; detected corners track the visible dark frame edge (grid size 12x12 still correct)."
+      }
+    ]
+  },
+  "set_a": {
+    "total": 42,
+    "found": 42,
+    "correct_size": 42,
+    "correct_size_rate": 1.0,
+    "failures": [],
+    "refined_count": 16,
+    "refined_improved_count": 14,
+    "refined_comparable_count": 42,
+    "mean_corner_err_px": 3.7180737703446245,
+    "max_corner_err_px": 11.135342541607407,
+    "unrefined_mean_corner_err_px": 4.017344154139662,
+    "mean_center_err_px": 2.170996821058426,
+    "max_center_err_px": 6.02050182144558,
+    "max_center_err_point_px": 14.345989019581841,
+    "min_score": 0.7090327251535016,
+    "max_score": 0.912290157094765,
+    "median_detect_ms": 6.187147500043011
+  },
+  "scenes": {
+    "total": 10,
+    "found": 10,
+    "correct_size": 10,
+    "correct_size_rate": 1.0,
+    "failures": [],
+    "refined_count": 9,
+    "refined_improved_count": 9,
+    "refined_comparable_count": 10,
+    "mean_corner_err_px": 0.8922970804137226,
+    "max_corner_err_px": 5.431266203602808,
+    "unrefined_mean_corner_err_px": 1.9172395266642432,
+    "mean_center_err_px": 0.6530435534082735,
+    "max_center_err_px": 3.3242428060728533,
+    "max_center_err_point_px": 5.716918755861239,
+    "min_score": 0.8549493523345103,
+    "max_score": 0.8898531579491064,
+    "median_detect_ms": 7.594911500007129,
+    "synthetic_count": 10,
+    "real_count": 0,
+    "honesty_note": "Set B snapshots are synthetic fallback scenes (source_kind='synthetic_scene'); pixel errors use their stored ground-truth homography. Real camera snapshots are still required."
+  },
+  "examples": {
+    "total": 2,
+    "correct_size": 2,
+    "details": [
+      {
+        "name": "example_1",
+        "found": true,
+        "detected_rows": 10,
+        "detected_cols": 10,
+        "size_correct": true,
+        "score": 0.8624149088774979,
+        "corners_refined": true,
+        "notes": "Provided full-page reference sheet (fronto-parallel, 10x10); no GT corners file."
+      },
+      {
+        "name": "example_2",
+        "found": true,
+        "detected_rows": 12,
+        "detected_cols": 12,
+        "size_correct": true,
+        "score": 0.937172340111717,
+        "corners_refined": true,
+        "notes": "Provided perspective photo (visually 12x12); qualitative only, no ground-truth corners."
+      }
+    ]
+  },
+  "conclusions": [
+    "Set A: 42/42 degraded rectified sheets detected with the correct grid size; mean corner error 3.72 px after refinement vs 4.02 px unrefined; mean cell-center error 2.17 px.",
+    "Set B: 10/10 snapshots detected with the correct size (mean corner error 0.89 px); 10 synthetic / 0 real captures — synthetic_scene fallback only.",
+    "Unknown grid size: example_1_10x10: 10x10, synth_12x12: 12x12.",
+    "Examples: 2/2 expected grid sizes detected (example_2 is qualitative only, no ground-truth corners).",
+    "Honest caveats: Set B evaluation uses synthetic fallback scenes; example_2 has no ground-truth annotations; real camera captures and T3 letter reading are still required for final evaluation."
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-12-24T16:00:36+00:00",
+  "protocol": {
+    "warmup_frames_discarded": 10,
+    "timed_frames": 100,
+    "resolution": [
+      1280,
+      720
+    ],
+    "source": "/home/mrmohammad/Work/U/CV/Project_AR/data/testdata/rectified",
+    "source_kind": "image_folder",
+    "display": false,
+    "stages": [
+      "read",
+      "preprocess",
+      "hud"
+    ],
+    "notes": "Headless 1280x720 loop on synthetic rectified sheets; read stage loads PNG from disk (page cache warm), display disabled. Headless loop FPS is not camera-capped; live camera FPS depends on camera/exposure."
+  },
+  "source": {
+    "name": "/home/mrmohammad/Work/U/CV/Project_AR/data/testdata/rectified",
+    "kind": "image_folder",
+    "is_live": false
+  },
+  "config": {
+    "source": "/home/mrmohammad/Work/U/CV/Project_AR/data/testdata/rectified",
+    "words_path": null,
+    "filter_name": "median",
+    "ksize": 5,
+    "bilateral_d": 5,
+    "bilateral_sigma_color": 50.0,
+    "bilateral_sigma_space": 50.0,
+    "threshold_mode": "adaptive",
+    "block_size": 51,
+    "adaptive_c": 10.0,
+    "clahe": false,
+    "width": 1280,
+    "height": 720,
+    "downscale": 0.5,
+    "mirror": false,
+    "warmup_frames": 5,
+    "debug": false,
+    "snapshot_dir": "data/snapshots/live",
+    "max_frames": 100,
+    "no_display": true,
+    "loop": true,
+    "log_timings": null
+  },
+  "environment": {
+    "python": "3.12.3",
+    "opencv": "4.13.0",
+    "numpy": "2.4.1",
+    "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_count": 12
+  },
+  "frames_processed": 100,
+  "overall": {
+    "frames": 100,
+    "frame_ms": {
+      "median": 11.965939500441891,
+      "p95": 14.567222445839434
+    },
+    "processing_ms": {
+      "median": 7.16823950278922,
+      "p95": 7.945091348119604
+    },
+    "fps": {
+      "median": 83.62597650990023,
+      "p95": 95.63154967827423
+    },
+    "stages_ms": {
+      "read": {
+        "median": 4.317818998970324,
+        "p95": 7.305344450651319
+      },
+      "preprocess": {
+        "median": 6.455615999584552,
+        "p95": 6.901201699838566
+      },
+      "hud": {
+        "median": 0.7090435010468354,
+        "p95": 0.9672661470176536
+      }
+    }
+  },
+  "rolling": {
+    "frames": 60,
+    "frame_ms": {
+      "median": 12.916973999381298,
+      "p95": 14.613031452608992
+    },
+    "processing_ms": {
+      "median": 7.204370996987564,
+      "p95": 8.096535748154565
+    },
+    "fps": {
+      "median": 77.49653356900052,
+      "p95": 95.24175460130873
+    },
+    "stages_ms": {
+      "read": {
+        "median": 4.317818998970324,
+        "p95": 7.305344450651319
+      },
+      "preprocess": {
+        "median": 6.477984499724698,
+        "p95": 6.970926497524487
+      },
+      "hud": {
+        "median": 0.710758000423084,
+        "p95": 1.1004997480995369
+      }
+    }
+  },
+  "wall_time_s": 1.3063970020011766,
+  "measured_fps_mean": 76.54640958821638,
+  "median_fps": 83.62597650990023,
+  "performance_target": {
+    "min_median_fps": 15.0,
+    "median_fps": 83.62597650990023,
+    "meets_median_fps_target": true,
+    "processing_budget_ms": 15.0,
+    "median_processing_ms": 7.16823950278922,
+    "meets_processing_budget": true
+  }
+}

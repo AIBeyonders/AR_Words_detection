@@ -1,0 +1,24 @@
+check_name,category,expected,actual,passed,details
+direction_E,eight_directions,"found=True dir=E start=(1, 0) cells=((1, 0), (1, 1), (1, 2), (1, 3))","found=True dir=E start=(1, 0) cells=((1, 0), (1, 1), (1, 2), (1, 3))",True,"dr,dc=(0,1)"
+direction_SE,eight_directions,"found=True dir=SE start=(0, 0) cells=((0, 0), (1, 1), (2, 2), (3, 3))","found=True dir=SE start=(0, 0) cells=((0, 0), (1, 1), (2, 2), (3, 3))",True,"dr,dc=(1,1)"
+direction_S,eight_directions,"found=True dir=S start=(0, 2) cells=((0, 2), (1, 2), (2, 2), (3, 2))","found=True dir=S start=(0, 2) cells=((0, 2), (1, 2), (2, 2), (3, 2))",True,"dr,dc=(1,0)"
+direction_SW,eight_directions,"found=True dir=SW start=(0, 3) cells=((0, 3), (1, 2), (2, 1), (3, 0))","found=True dir=SW start=(0, 3) cells=((0, 3), (1, 2), (2, 1), (3, 0))",True,"dr,dc=(1,-1)"
+direction_W,eight_directions,"found=True dir=W start=(1, 3) cells=((1, 3), (1, 2), (1, 1), (1, 0))","found=True dir=W start=(1, 3) cells=((1, 3), (1, 2), (1, 1), (1, 0))",True,"dr,dc=(0,-1)"
+direction_NW,eight_directions,"found=True dir=NW start=(3, 3) cells=((3, 3), (2, 2), (1, 1), (0, 0))","found=True dir=NW start=(3, 3) cells=((3, 3), (2, 2), (1, 1), (0, 0))",True,"dr,dc=(-1,-1)"
+direction_N,eight_directions,"found=True dir=N start=(3, 2) cells=((3, 2), (2, 2), (1, 2), (0, 2))","found=True dir=N start=(3, 2) cells=((3, 2), (2, 2), (1, 2), (0, 2))",True,"dr,dc=(-1,0)"
+direction_NE,eight_directions,"found=True dir=NE start=(3, 0) cells=((3, 0), (2, 1), (1, 2), (0, 3))","found=True dir=NE start=(3, 0) cells=((3, 0), (2, 1), (1, 2), (0, 3))",True,"dr,dc=(-1,1)"
+repeated_word_in_list,word_list,2 unique words; CAT found duplicate_count=3,unique=2 found=2 cat_dup=3,True,
+intersecting_words,special_cases,"CAT and ARE found sharing cell (0,1); TEN found","found=3/3 shared=[(0, 1)]",True,
+repeated_grid_occurrence,special_cases,"2 occurrences at (0,0) and (1,0) heading E","count=2 starts=[(0, 0), (1, 0)]",True,
+palindrome_once,special_cases,"RADAR once at (0,0) E (reverse same cells deduped)","count=1 starts=[(0, 0)]",True,
+palindrome_multiple,special_cases,"ABA at (0,0) and (0,2) only","count=2 starts=[(0, 0), (0, 2)]",True,
+tolerant_one_substitution,tolerant_search,"CAT found with doubt; V->A rank 2 at (0,1) E","found=True doubt=True subs=[{'row': 0, 'col': 1, 'read_letter': 'V', 'chosen_letter': 'A', 'candidate_rank': 2, 'confidence': 0.55, 'candidate_score': 0.5}]",True,
+tolerant_two_substitutions,tolerant_search,CAT found with doubt; G->C and V->A,"found=True doubt=True chosen=[('G', 'C', 2), ('V', 'A', 2)]",True,
+tolerant_limit_three_rejected,tolerant_negative_gate,found=False (3 mismatches > max 2),found=False,True,
+tolerant_high_confidence_rejected,tolerant_negative_gate,found=False (mismatch cell confidence 0.95 >= 0.64),found=False,True,
+tolerant_weak_candidate_rejected,tolerant_negative_gate,found=False (A score 0.30 < 0.80*0.55),found=False,True,
+tolerant_unsupported_candidate_rejected,tolerant_negative_gate,found=False (A absent from top-3),found=False,True,
+tolerant_unknown_cell_rejected,tolerant_negative_gate,found=False (unknown '?' cell has no candidates),found=False,True,
+absent_word_rejected,tolerant_negative_gate,found=False for ZZZZ,found=False,True,
+search_words_tolerant_switch,tolerant_search,exact mode 0 found; tolerant mode finds CAT with doubt,exact_found=0 tolerant_found=1,True,
+orientation_words_over_confidence,orientation,"rotation 0 chosen with 2 words despite lower confidence than rotation 90 (0 words, 0.99 conf)","chosen=0 found=2 trial_words=[2, 0, 1] trial_conf=[0.3, 0.99, 0.8]",True,

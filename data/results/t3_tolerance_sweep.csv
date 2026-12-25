@@ -1,0 +1,10 @@
+low_confidence_threshold,l11_present_words_total,l11_present_exact_found,l11_present_doubt_found,l11_present_missing,l11_doubtful_words,l11_substitution_count,l11_absent_target_found,l11_decoy_exact_claims,l11_decoy_doubt_claims,clean_snapshot_decoy_exact_claims,clean_snapshot_decoy_doubt_claims
+0.58,64,28,20,16,20,22,0,3,3,0,1
+0.6,64,28,23,13,23,27,0,3,3,0,1
+0.62,64,28,24,12,24,29,0,3,4,0,1
+0.64,64,28,26,10,26,32,0,3,8,0,1
+0.66,64,28,26,10,26,32,0,3,9,0,1
+0.68,64,28,26,10,26,32,0,3,10,0,1
+0.7,64,28,26,10,26,32,0,3,10,0,6
+0.72,64,28,26,10,26,32,0,3,10,0,10
+0.74,64,28,26,10,26,32,0,3,10,0,12

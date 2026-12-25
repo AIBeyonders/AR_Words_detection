@@ -1,0 +1,11 @@
+name,description,width,height,found,reason,rejected,score,candidates_considered,detect_ms
+blank_white,uniform white surface,1280,720,False,no_grid,True,0.0,0,1.7477
+blank_gray,uniform gray tabletop,1280,720,False,no_grid,True,0.0,0,1.8722
+blank_black,uniform dark surface,1280,720,False,no_grid,True,0.0,0,1.7047
+table_gradient,table lighting gradient + sensor noise,1280,720,False,no_grid,True,0.0,0,4.4851
+gaussian_noise,uniform random noise (no structure),1280,720,False,no_grid,True,0.1339,2,18.2253
+text_page_full,"full-frame printed text page, no grid",1280,720,False,no_grid,True,0.0,0,6.8392
+text_page_scene,text-only paper on a table,1280,720,False,no_grid,True,0.0853,2,4.8322
+empty_frame_scene,blank bordered frame with no letters,1280,720,False,no_grid,True,0.3055,4,5.669
+lined_paper_scene,ruled paper with horizontal lines only,1280,720,False,no_grid,True,0.3475,2,3.5544
+graph_paper,graph paper grid lines without letters,1280,720,False,no_grid,True,0.1436,1,4.9925

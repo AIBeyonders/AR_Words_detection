@@ -1,0 +1,159 @@
+{
+  "generated_at": "2026-12-24T17:14:55+00:00",
+  "protocol": {
+    "detect_only": {
+      "warmup_runs_discarded": 10,
+      "timed_runs": 100,
+      "frames_cycled": 10,
+      "resolution": [
+        1280,
+        720
+      ],
+      "detect_scale": 0.5,
+      "grid_cell_px": 64,
+      "notes": "In-memory 1280x720 grayscale frames (no disk I/O), cycling all snapshot frames; includes candidate extraction, profile scoring, sub-pixel refinement, warp and cell map construction."
+    },
+    "full_loop": {
+      "warmup_frames_discarded": 10,
+      "timed_frames": 100,
+      "resolution": [
+        1280,
+        720
+      ],
+      "source": "/home/mrmohammad/Work/U/CV/Project_AR/data/snapshots/live",
+      "source_kind": "synthetic_scene",
+      "source_kind_counts": {
+        "synthetic_scene": 10
+      },
+      "display": false,
+      "stages": [
+        "read",
+        "preprocess",
+        "detect",
+        "hud"
+      ],
+      "notes": "Headless 1280x720 loop on the snapshot image folder (currently synthetic fallback scenes); read stage loads PNG from disk (page cache warm), display disabled. Headless loop FPS is not camera-capped; T3-T5 will add more stages."
+    }
+  },
+  "source": {
+    "name": "/home/mrmohammad/Work/U/CV/Project_AR/data/snapshots/live",
+    "kind": "image_folder",
+    "is_live": false
+  },
+  "config": {
+    "source": "/home/mrmohammad/Work/U/CV/Project_AR/data/snapshots/live",
+    "words_path": null,
+    "filter_name": "median",
+    "ksize": 5,
+    "bilateral_d": 5,
+    "bilateral_sigma_color": 50.0,
+    "bilateral_sigma_space": 50.0,
+    "threshold_mode": "adaptive",
+    "block_size": 51,
+    "adaptive_c": 10.0,
+    "clahe": false,
+    "width": 1280,
+    "height": 720,
+    "downscale": 0.5,
+    "mirror": false,
+    "warmup_frames": 5,
+    "grid_cell_px": 64,
+    "debug": false,
+    "snapshot_dir": "data/snapshots/live",
+    "max_frames": 100,
+    "no_display": true,
+    "loop": true,
+    "log_timings": null
+  },
+  "environment": {
+    "python": "3.12.3",
+    "opencv": "4.13.0",
+    "numpy": "2.4.1",
+    "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_count": 12
+  },
+  "detect_only": {
+    "median_ms": 9.20308899912925,
+    "p95_ms": 10.599226749945956
+  },
+  "frames_processed": 100,
+  "grid_found_frames": 100,
+  "overall": {
+    "frames": 100,
+    "frame_ms": {
+      "median": 32.072301999505726,
+      "p95": 35.401885695137025
+    },
+    "processing_ms": {
+      "median": 16.554968500713585,
+      "p95": 18.588492502021836
+    },
+    "fps": {
+      "median": 31.179554044727645,
+      "p95": 32.347715758152965
+    },
+    "stages_ms": {
+      "read": {
+        "median": 15.478008999707527,
+        "p95": 16.342759550570918
+      },
+      "preprocess": {
+        "median": 6.559438998010592,
+        "p95": 7.182133250171319
+      },
+      "detect": {
+        "median": 9.243645499736886,
+        "p95": 10.590026853242307
+      },
+      "hud": {
+        "median": 0.7376720004685922,
+        "p95": 0.9314880004239966
+      }
+    }
+  },
+  "rolling": {
+    "frames": 60,
+    "frame_ms": {
+      "median": 31.83191699827148,
+      "p95": 33.70609070298087
+    },
+    "processing_ms": {
+      "median": 16.389040001740796,
+      "p95": 18.172654802401667
+    },
+    "fps": {
+      "median": 31.41502678783592,
+      "p95": 32.36103106316848
+    },
+    "stages_ms": {
+      "read": {
+        "median": 15.38109350076411,
+        "p95": 16.153221650711203
+      },
+      "preprocess": {
+        "median": 6.527159499455593,
+        "p95": 7.107455702680454
+      },
+      "detect": {
+        "median": 9.079061501324759,
+        "p95": 10.546103599881462
+      },
+      "hud": {
+        "median": 0.7320785007323138,
+        "p95": 0.8693033998497411
+      }
+    }
+  },
+  "wall_time_s": 3.2966773270018166,
+  "measured_fps_mean": 30.333572285324514,
+  "median_fps": 31.179554044727645,
+  "performance_target": {
+    "min_median_fps": 15.0,
+    "median_fps": 31.179554044727645,
+    "meets_median_fps_target": true,
+    "median_processing_ms": 16.554968500713585,
+    "median_frame_ms": 32.072301999505726
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "generated_at": "2026-12-25T04:58:57+00:00",
+  "protocol": {
+    "reader_micro": {
+      "warmup_runs_discarded": 10,
+      "timed_runs": 100,
+      "input": "sheet10_clean rectified grid (10x10, 64px cells)",
+      "notes": "In-memory micro-benchmarks: read_all_orientations (4 glyph rotations), read_letter_grid (single 0-degree pass) and search_with_orientation on the precomputed four grids."
+    },
+    "full_loop": {
+      "warmup_frames_discarded": 10,
+      "timed_frames": 100,
+      "resolution": [
+        1280,
+        720
+      ],
+      "source": "/home/mrmohammad/Work/U/CV/Project_AR/data/snapshots/live",
+      "source_kind": "synthetic_scene",
+      "source_kind_counts": {
+        "synthetic_scene": 10
+      },
+      "display": false,
+      "stages": [
+        "read",
+        "preprocess",
+        "detect",
+        "letters",
+        "search",
+        "hud"
+      ],
+      "words_file": "/home/mrmohammad/Work/U/CV/Project_AR/Examples/words.txt",
+      "notes": "Headless 1280x720 loop on the snapshot image folder (currently synthetic fallback scenes); read stage loads PNG from disk (page cache warm), display disabled. Headless loop FPS is not camera-capped."
+    }
+  },
+  "source": {
+    "name": "/home/mrmohammad/Work/U/CV/Project_AR/data/snapshots/live",
+    "kind": "image_folder",
+    "is_live": false
+  },
+  "config": {
+    "source": "/home/mrmohammad/Work/U/CV/Project_AR/data/snapshots/live",
+    "words_path": "/home/mrmohammad/Work/U/CV/Project_AR/Examples/words.txt",
+    "filter_name": "median",
+    "ksize": 5,
+    "bilateral_d": 5,
+    "bilateral_sigma_color": 50.0,
+    "bilateral_sigma_space": 50.0,
+    "threshold_mode": "adaptive",
+    "block_size": 51,
+    "adaptive_c": 10.0,
+    "clahe": false,
+    "width": 1280,
+    "height": 720,
+    "downscale": 0.5,
+    "mirror": false,
+    "warmup_frames": 5,
+    "grid_cell_px": 64,
+    "tolerant_search": true,
+    "debug": false,
+    "snapshot_dir": "data/snapshots/live",
+    "max_frames": 100,
+    "no_display": true,
+    "loop": true,
+    "log_timings": null
+  },
+  "environment": {
+    "python": "3.12.3",
+    "opencv": "4.13.0",
+    "numpy": "2.4.1",
+    "platform": "Linux-7.3.6-17-omarchy-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "processor": "",
+    "cpu_count": 12
+  },
+  "reader_micro": {
+    "read_all_orientations_ms": {
+      "median": 13.652170000113983,
+      "p95": 16.842893349894435
+    },
+    "read_single_orientation_ms": {
+      "median": 9.778317999916908,
+      "p95": 10.677958249834774
+    }
+  },
+  "search_micro": {
+    "search_with_orientation_ms": {
+      "median": 1.6265270000985765,
+      "p95": 1.672152099718005
+    }
+  },
+  "frames_processed": 100,
+  "grid_found_frames": 100,
+  "search_frames": 100,
+  "words_found_total": 720,
+  "overall": {
+    "frames": 100,
+    "frame_ms": {
+      "median": 55.06361349966937,
+      "p95": 57.4373063999019
+    },
+    "processing_ms": {
+      "median": 37.29731200041897,
+      "p95": 39.17228355023781
+    },
+    "fps": {
+      "median": 18.160813360948183,
+      "p95": 18.51168991142359
+    },
+    "stages_ms": {
+      "read": {
+        "median": 17.693386000019018,
+        "p95": 18.483414400179754
+      },
+      "preprocess": {
+        "median": 8.502112500082148,
+        "p95": 8.831536350317037
+      },
+      "detect": {
+        "median": 11.977822999824639,
+        "p95": 12.525917200150616
+      },
+      "letters": {
+        "median": 13.847898499989242,
+        "p95": 14.559497949971956
+      },
+      "search": {
+        "median": 1.7532509996271983,
+        "p95": 3.991455700224833
+      },
+      "hud": {
+        "median": 1.0608329998831323,
+        "p95": 1.3286055000207853
+      }
+    }
+  },
+  "rolling": {
+    "frames": 60,
+    "frame_ms": {
+      "median": 55.11844650004605,
+      "p95": 57.13369709951621
+    },
+    "processing_ms": {
+      "median": 37.37837700032287,
+      "p95": 38.84388850021878
+    },
+    "fps": {
+      "median": 18.14274680417616,
+      "p95": 18.50898916736328
+    },
+    "stages_ms": {
+      "read": {
+        "median": 17.66780100001597,
+        "p95": 18.45929790029004
+      },
+      "preprocess": {
+        "median": 8.517308999671513,
+        "p95": 8.827296500226112
+      },
+      "detect": {
+        "median": 11.988214999973934,
+        "p95": 12.629631500180949
+      },
+      "letters": {
+        "median": 13.852562000010948,
+        "p95": 14.559497949971956
+      },
+      "search": {
+        "median": 1.742914499800463,
+        "p95": 3.977667800108975
+      },
+      "hud": {
+        "median": 1.0608329998831323,
+        "p95": 1.3286055000207853
+      }
+    }
+  },
+  "wall_time_s": 5.6255585599997175,
+  "measured_fps_mean": 17.776012627625196,
+  "median_fps": 18.160813360948183,
+  "performance_target": {
+    "min_median_fps": 15.0,
+    "median_fps": 18.160813360948183,
+    "meets_median_fps_target": true,
+    "median_processing_ms": 37.29731200041897,
+    "median_frame_ms": 55.06361349966937
+  }
+}

@@ -1,0 +1,55 @@
+dataset,source_kind,tolerant,word,present_gt,found,status,doubt,correct_presence,start_row,start_col,direction_name,cells,substitution_count,substitutions,duplicate_count,gt_start,gt_direction_name,placement_matches_gt,gt_occurrence_count
+example_1,provided_reference_sheet,False,CAMERA,True,True,found,False,True,4,0,E,"4,0;4,1;4,2;4,3;4,4;4,5",0,,1,"4,0",E,True,1
+example_1,provided_reference_sheet,False,PIXEL,True,True,found,False,True,5,0,S,"5,0;6,0;7,0;8,0;9,0",0,,1,"5,0",S,True,1
+example_1,provided_reference_sheet,False,KERNEL,True,True,found,False,True,0,4,SE,"0,4;1,5;2,6;3,7;4,8;5,9",0,,1,"0,4",SE,True,1
+example_1,provided_reference_sheet,False,FILTER,True,True,found,False,True,9,1,NE,"9,1;8,2;7,3;6,4;5,5;4,6",0,,1,"9,1",NE,True,1
+example_1,provided_reference_sheet,False,CORNER,True,True,found,False,True,9,9,W,"9,9;9,8;9,7;9,6;9,5;9,4",0,,1,"9,9",W,True,1
+example_1,provided_reference_sheet,False,VISION,True,True,found,False,True,8,7,N,"8,7;7,7;6,7;5,7;4,7;3,7",0,,1,"8,7",N,True,1
+example_1,provided_reference_sheet,False,MATRIX,True,True,found,False,True,3,6,SW,"3,6;4,5;5,4;6,3;7,2;8,1",0,,1,"3,6",SW,True,1
+example_1,provided_reference_sheet,False,EDGE,True,True,found,False,True,3,3,NW,"3,3;2,2;1,1;0,0",0,,1,"3,3",NW,True,1
+example_1,provided_reference_sheet,False,ROBOT,False,False,not found,False,True,,,,,0,,1,,,,0
+example_1,provided_reference_sheet,True,CAMERA,True,True,found,False,True,4,0,E,"4,0;4,1;4,2;4,3;4,4;4,5",0,,1,"4,0",E,True,1
+example_1,provided_reference_sheet,True,PIXEL,True,True,found,False,True,5,0,S,"5,0;6,0;7,0;8,0;9,0",0,,1,"5,0",S,True,1
+example_1,provided_reference_sheet,True,KERNEL,True,True,found,False,True,0,4,SE,"0,4;1,5;2,6;3,7;4,8;5,9",0,,1,"0,4",SE,True,1
+example_1,provided_reference_sheet,True,FILTER,True,True,found,False,True,9,1,NE,"9,1;8,2;7,3;6,4;5,5;4,6",0,,1,"9,1",NE,True,1
+example_1,provided_reference_sheet,True,CORNER,True,True,found,False,True,9,9,W,"9,9;9,8;9,7;9,6;9,5;9,4",0,,1,"9,9",W,True,1
+example_1,provided_reference_sheet,True,VISION,True,True,found,False,True,8,7,N,"8,7;7,7;6,7;5,7;4,7;3,7",0,,1,"8,7",N,True,1
+example_1,provided_reference_sheet,True,MATRIX,True,True,found,False,True,3,6,SW,"3,6;4,5;5,4;6,3;7,2;8,1",0,,1,"3,6",SW,True,1
+example_1,provided_reference_sheet,True,EDGE,True,True,found,False,True,3,3,NW,"3,3;2,2;1,1;0,0",0,,1,"3,3",NW,True,1
+example_1,provided_reference_sheet,True,ROBOT,False,False,not found,False,True,,,,,0,,1,,,,0
+example_2,provided_perspective_photo,False,CAMERA,True,True,found,False,True,2,4,SE,"2,4;3,5;4,6;5,7;6,8;7,9",0,,1,"2,4",SE,True,1
+example_2,provided_perspective_photo,False,PIXEL,True,True,found,False,True,7,5,W,"7,5;7,4;7,3;7,2;7,1",0,,1,"7,5",W,True,1
+example_2,provided_perspective_photo,False,KERNEL,True,True,found,False,True,11,11,N,"11,11;10,11;9,11;8,11;7,11;6,11",0,,1,"11,11",N,True,1
+example_2,provided_perspective_photo,False,FILTER,True,True,found,False,True,11,5,E,"11,5;11,6;11,7;11,8;11,9;11,10",0,,1,"11,5",E,True,1
+example_2,provided_perspective_photo,False,CORNER,True,True,found,False,True,0,9,S,"0,9;1,9;2,9;3,9;4,9;5,9",0,,1,"0,9",S,True,1
+example_2,provided_perspective_photo,False,VISION,True,True,found,False,True,0,5,SW,"0,5;1,4;2,3;3,2;4,1;5,0",0,,1,"0,5",SW,True,1
+example_2,provided_perspective_photo,False,MATRIX,True,True,found,False,True,11,4,NE,"11,4;10,5;9,6;8,7;7,8;6,9",0,,1,"11,4",NE,True,1
+example_2,provided_perspective_photo,False,EDGE,True,True,found,False,True,8,8,NW,"8,8;7,7;6,6;5,5",0,,1,"8,8",NW,True,1
+example_2,provided_perspective_photo,False,ROBOT,False,False,not found,False,True,,,,,0,,1,,,,0
+example_2,provided_perspective_photo,True,CAMERA,True,True,found,False,True,2,4,SE,"2,4;3,5;4,6;5,7;6,8;7,9",0,,1,"2,4",SE,True,1
+example_2,provided_perspective_photo,True,PIXEL,True,True,found,False,True,7,5,W,"7,5;7,4;7,3;7,2;7,1",0,,1,"7,5",W,True,1
+example_2,provided_perspective_photo,True,KERNEL,True,True,found,False,True,11,11,N,"11,11;10,11;9,11;8,11;7,11;6,11",0,,1,"11,11",N,True,1
+example_2,provided_perspective_photo,True,FILTER,True,True,found,False,True,11,5,E,"11,5;11,6;11,7;11,8;11,9;11,10",0,,1,"11,5",E,True,1
+example_2,provided_perspective_photo,True,CORNER,True,True,found,False,True,0,9,S,"0,9;1,9;2,9;3,9;4,9;5,9",0,,1,"0,9",S,True,1
+example_2,provided_perspective_photo,True,VISION,True,True,found,False,True,0,5,SW,"0,5;1,4;2,3;3,2;4,1;5,0",0,,1,"0,5",SW,True,1
+example_2,provided_perspective_photo,True,MATRIX,True,True,found,False,True,11,4,NE,"11,4;10,5;9,6;8,7;7,8;6,9",0,,1,"11,4",NE,True,1
+example_2,provided_perspective_photo,True,EDGE,True,True,found,False,True,8,8,NW,"8,8;7,7;6,6;5,5",0,,1,"8,8",NW,True,1
+example_2,provided_perspective_photo,True,ROBOT,False,False,not found,False,True,,,,,0,,1,,,,0
+synth_12x12,synthetic_rendered_sheet,False,CAMERA,True,True,found,False,True,1,1,E,"1,1;1,2;1,3;1,4;1,5;1,6",0,,1,"1,1",E,True,1
+synth_12x12,synthetic_rendered_sheet,False,PIXEL,True,True,found,False,True,8,1,E,"8,1;8,2;8,3;8,4;8,5",0,,1,"8,1",E,True,1
+synth_12x12,synthetic_rendered_sheet,False,KERNEL,True,True,found,False,True,11,9,NW,"11,9;10,8;9,7;8,6;7,5;6,4",0,,1,"11,9",NW,True,1
+synth_12x12,synthetic_rendered_sheet,False,FILTER,True,True,found,False,True,2,7,SW,"2,7;3,6;4,5;5,4;6,3;7,2",0,,1,"2,7",SW,True,1
+synth_12x12,synthetic_rendered_sheet,False,CORNER,True,True,found,False,True,9,0,E,"9,0;9,1;9,2;9,3;9,4;9,5",0,,1,"9,0",E,True,1
+synth_12x12,synthetic_rendered_sheet,False,VISION,True,True,found,False,True,10,0,E,"10,0;10,1;10,2;10,3;10,4;10,5",0,,1,"10,0",E,True,1
+synth_12x12,synthetic_rendered_sheet,False,MATRIX,True,True,found,False,True,8,9,N,"8,9;7,9;6,9;5,9;4,9;3,9",0,,1,"8,9",N,True,1
+synth_12x12,synthetic_rendered_sheet,False,EDGE,True,True,found,False,True,7,3,NW,"7,3;6,2;5,1;4,0",0,,1,"7,3",NW,True,1
+synth_12x12,synthetic_rendered_sheet,False,ROBOT,True,True,found,False,True,4,11,S,"4,11;5,11;6,11;7,11;8,11",0,,1,"4,11",S,True,1
+synth_12x12,synthetic_rendered_sheet,True,CAMERA,True,True,found,False,True,1,1,E,"1,1;1,2;1,3;1,4;1,5;1,6",0,,1,"1,1",E,True,1
+synth_12x12,synthetic_rendered_sheet,True,PIXEL,True,True,found,False,True,8,1,E,"8,1;8,2;8,3;8,4;8,5",0,,1,"8,1",E,True,1
+synth_12x12,synthetic_rendered_sheet,True,KERNEL,True,True,found,False,True,11,9,NW,"11,9;10,8;9,7;8,6;7,5;6,4",0,,1,"11,9",NW,True,1
+synth_12x12,synthetic_rendered_sheet,True,FILTER,True,True,found,False,True,2,7,SW,"2,7;3,6;4,5;5,4;6,3;7,2",0,,1,"2,7",SW,True,1
+synth_12x12,synthetic_rendered_sheet,True,CORNER,True,True,found,False,True,9,0,E,"9,0;9,1;9,2;9,3;9,4;9,5",0,,1,"9,0",E,True,1
+synth_12x12,synthetic_rendered_sheet,True,VISION,True,True,found,False,True,10,0,E,"10,0;10,1;10,2;10,3;10,4;10,5",0,,1,"10,0",E,True,1
+synth_12x12,synthetic_rendered_sheet,True,MATRIX,True,True,found,False,True,8,9,N,"8,9;7,9;6,9;5,9;4,9;3,9",0,,1,"8,9",N,True,1
+synth_12x12,synthetic_rendered_sheet,True,EDGE,True,True,found,False,True,7,3,NW,"7,3;6,2;5,1;4,0",0,,1,"7,3",NW,True,1
+synth_12x12,synthetic_rendered_sheet,True,ROBOT,True,True,found,False,True,4,11,S,"4,11;5,11;6,11;7,11;8,11",0,,1,"4,11",S,True,1

@@ -1,0 +1,3880 @@
+{
+  "generated_at": "2026-12-25T04:58:57+00:00",
+  "task": "T3 \u2014 Letter Recognition and Word Search",
+  "library": {
+    "template_fonts": [
+      "simplex",
+      "plain",
+      "duplex",
+      "complex",
+      "triplex"
+    ],
+    "font_count": 5,
+    "alphabet_size": 26,
+    "template_count": 130,
+    "glyph_size": 28,
+    "glyph_inner": 24,
+    "scoring_modes": [
+      "template",
+      "aspect",
+      "holes",
+      "combined"
+    ],
+    "aspect_weight": 0.08,
+    "holes_weight": 0.05,
+    "matching": "zero-mean unit-norm dot product (normalized cross-correlation); cv2.matchTemplate agreement checked in tests",
+    "segmentation": "per-cell Otsu threshold + connected components, dominant interior component, normalized centred 28x28 glyph"
+  },
+  "search_settings": {
+    "directions": [
+      "E",
+      "SE",
+      "S",
+      "SW",
+      "W",
+      "NW",
+      "N",
+      "NE"
+    ],
+    "default_low_confidence": 0.64,
+    "default_max_substitutions": 2,
+    "default_min_candidate_ratio": 0.8,
+    "orientation_candidates_deg": [
+      0,
+      90,
+      180,
+      270
+    ],
+    "orientation_rule": "choose rotation by number of words found (exact search), then found-word confidence sum, then mean glyph confidence, then earlier rotation",
+    "absent_target": "ROBOT",
+    "near_miss_decoys": [
+      "CAMERO",
+      "PIXAL",
+      "KERNAL",
+      "FILTRE",
+      "CORNEK",
+      "VISIOM",
+      "MATRIZ",
+      "EDGF",
+      "PIXFL",
+      "MATRJK"
+    ]
+  },
+  "reader_clean": {
+    "total": [
+      {
+        "mode": "template",
+        "records": 3,
+        "cells": 388,
+        "correct": 388,
+        "errors": 0,
+        "accuracy": 1.0,
+        "top3_correct": 388,
+        "top3_accuracy": 1.0,
+        "mean_confidence": 0.7884207726600244
+      },
+      {
+        "mode": "aspect",
+        "records": 3,
+        "cells": 388,
+        "correct": 388,
+        "errors": 0,
+        "accuracy": 1.0,
+        "top3_correct": 388,
+        "top3_accuracy": 1.0,
+        "mean_confidence": 0.7835646958388004
+      },
+      {
+        "mode": "holes",
+        "records": 3,
+        "cells": 388,
+        "correct": 388,
+        "errors": 0,
+        "accuracy": 1.0,
+        "top3_correct": 388,
+        "top3_accuracy": 1.0,
+        "mean_confidence": 0.7881848067813313
+      },
+      {
+        "mode": "combined",
+        "records": 3,
+        "cells": 388,
+        "correct": 388,
+        "errors": 0,
+        "accuracy": 1.0,
+        "top3_correct": 388,
+        "top3_accuracy": 1.0,
+        "mean_confidence": 0.7833947831207944
+      }
+    ],
+    "total_best_mode": "template",
+    "per_dataset": {
+      "example_1": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 100,
+          "correct": 100,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 100,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7661889064311981
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 100,
+          "correct": 100,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 100,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7599675363302231
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 100,
+          "correct": 100,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 100,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7661889064311981
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 100,
+          "correct": 100,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 100,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7599675363302231
+        }
+      ],
+      "example_2": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 144,
+          "correct": 144,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 144,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.6726840210871564
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 144,
+          "correct": 144,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 144,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.6660397284560733
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 144,
+          "correct": 144,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 144,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.6720482241362333
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 144,
+          "correct": 144,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 144,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.6655819080770016
+        }
+      ],
+      "synth_12x12": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 144,
+          "correct": 144,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 144,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.9195963202251328
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 144,
+          "correct": 144,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 144,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.9174765795469284
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 144,
+          "correct": 144,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 144,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.9195963202251328
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 144,
+          "correct": 144,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 144,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.9174765795469284
+        }
+      ]
+    }
+  },
+  "set_a_reader": {
+    "all_4200": [
+      {
+        "mode": "template",
+        "records": 42,
+        "cells": 4200,
+        "correct": 2580,
+        "errors": 1620,
+        "accuracy": 0.6142857142857143,
+        "top3_correct": 2938,
+        "top3_accuracy": 0.6995238095238095,
+        "mean_confidence": 0.6147699109074616
+      },
+      {
+        "mode": "aspect",
+        "records": 42,
+        "cells": 4200,
+        "correct": 2587,
+        "errors": 1613,
+        "accuracy": 0.6159523809523809,
+        "top3_correct": 2939,
+        "top3_accuracy": 0.6997619047619048,
+        "mean_confidence": 0.6080019758357889
+      },
+      {
+        "mode": "holes",
+        "records": 42,
+        "cells": 4200,
+        "correct": 2572,
+        "errors": 1628,
+        "accuracy": 0.6123809523809524,
+        "top3_correct": 2947,
+        "top3_accuracy": 0.7016666666666667,
+        "mean_confidence": 0.6122677210115252
+      },
+      {
+        "mode": "combined",
+        "records": 42,
+        "cells": 4200,
+        "correct": 2588,
+        "errors": 1612,
+        "accuracy": 0.6161904761904762,
+        "top3_correct": 2957,
+        "top3_accuracy": 0.704047619047619,
+        "mean_confidence": 0.605454728603363
+      }
+    ],
+    "all_best_mode": "combined",
+    "L11_800": [
+      {
+        "mode": "template",
+        "records": 8,
+        "cells": 800,
+        "correct": 628,
+        "errors": 172,
+        "accuracy": 0.785,
+        "top3_correct": 769,
+        "top3_accuracy": 0.96125,
+        "mean_confidence": 0.6069108859077096
+      },
+      {
+        "mode": "aspect",
+        "records": 8,
+        "cells": 800,
+        "correct": 629,
+        "errors": 171,
+        "accuracy": 0.78625,
+        "top3_correct": 771,
+        "top3_accuracy": 0.96375,
+        "mean_confidence": 0.6013798332586885
+      },
+      {
+        "mode": "holes",
+        "records": 8,
+        "cells": 800,
+        "correct": 609,
+        "errors": 191,
+        "accuracy": 0.76125,
+        "top3_correct": 775,
+        "top3_accuracy": 0.96875,
+        "mean_confidence": 0.6011938978359104
+      },
+      {
+        "mode": "combined",
+        "records": 8,
+        "cells": 800,
+        "correct": 619,
+        "errors": 181,
+        "accuracy": 0.77375,
+        "top3_correct": 779,
+        "top3_accuracy": 0.97375,
+        "mean_confidence": 0.5955446745082736
+      }
+    ],
+    "L11_best_mode": "aspect"
+  },
+  "micro_fonts": {
+    "total_208": [
+      {
+        "mode": "template",
+        "records": 8,
+        "cells": 208,
+        "correct": 156,
+        "errors": 52,
+        "accuracy": 0.75,
+        "top3_correct": 173,
+        "top3_accuracy": 0.8317307692307693,
+        "mean_confidence": 0.6936056275780385
+      },
+      {
+        "mode": "aspect",
+        "records": 8,
+        "cells": 208,
+        "correct": 157,
+        "errors": 51,
+        "accuracy": 0.7548076923076923,
+        "top3_correct": 174,
+        "top3_accuracy": 0.8365384615384616,
+        "mean_confidence": 0.6896829668145913
+      },
+      {
+        "mode": "holes",
+        "records": 8,
+        "cells": 208,
+        "correct": 154,
+        "errors": 54,
+        "accuracy": 0.7403846153846154,
+        "top3_correct": 170,
+        "top3_accuracy": 0.8173076923076923,
+        "mean_confidence": 0.6879617567532338
+      },
+      {
+        "mode": "combined",
+        "records": 8,
+        "cells": 208,
+        "correct": 155,
+        "errors": 53,
+        "accuracy": 0.7451923076923077,
+        "top3_correct": 171,
+        "top3_accuracy": 0.8221153846153846,
+        "mean_confidence": 0.6840029990730377
+      }
+    ],
+    "best_mode": "aspect",
+    "per_font": {
+      "complex": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 26,
+          "correct": 26,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.8234449235292581
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 26,
+          "correct": 26,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.8220228140170758
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 26,
+          "correct": 26,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.8188178218328036
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 26,
+          "correct": 26,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.8173957123206212
+        }
+      ],
+      "complex_small": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 26,
+          "correct": 23,
+          "errors": 3,
+          "accuracy": 0.8846153846153846,
+          "top3_correct": 25,
+          "top3_accuracy": 0.9615384615384616,
+          "mean_confidence": 0.6291420941169446
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 26,
+          "correct": 23,
+          "errors": 3,
+          "accuracy": 0.8846153846153846,
+          "top3_correct": 25,
+          "top3_accuracy": 0.9615384615384616,
+          "mean_confidence": 0.6241789345557873
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 26,
+          "correct": 21,
+          "errors": 5,
+          "accuracy": 0.8076923076923077,
+          "top3_correct": 24,
+          "top3_accuracy": 0.9230769230769231,
+          "mean_confidence": 0.6230137921296633
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 26,
+          "correct": 21,
+          "errors": 5,
+          "accuracy": 0.8076923076923077,
+          "top3_correct": 24,
+          "top3_accuracy": 0.9230769230769231,
+          "mean_confidence": 0.6178569954175216
+        }
+      ],
+      "duplex": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 26,
+          "correct": 25,
+          "errors": 1,
+          "accuracy": 0.9615384615384616,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.806057836000736
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 26,
+          "correct": 26,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.8018282101704524
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 26,
+          "correct": 25,
+          "errors": 1,
+          "accuracy": 0.9615384615384616,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.806057836000736
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 26,
+          "correct": 26,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.8018282101704524
+        }
+      ],
+      "plain": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 26,
+          "correct": 25,
+          "errors": 1,
+          "accuracy": 0.9615384615384616,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7660050713098966
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 26,
+          "correct": 25,
+          "errors": 1,
+          "accuracy": 0.9615384615384616,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7624606352586013
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 26,
+          "correct": 25,
+          "errors": 1,
+          "accuracy": 0.9615384615384616,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7660050713098966
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 26,
+          "correct": 25,
+          "errors": 1,
+          "accuracy": 0.9615384615384616,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7624606352586013
+        }
+      ],
+      "script_complex": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 26,
+          "correct": 2,
+          "errors": 24,
+          "accuracy": 0.07692307692307693,
+          "top3_correct": 8,
+          "top3_accuracy": 0.3076923076923077,
+          "mean_confidence": 0.46491716228998625
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 26,
+          "correct": 2,
+          "errors": 24,
+          "accuracy": 0.07692307692307693,
+          "top3_correct": 9,
+          "top3_accuracy": 0.34615384615384615,
+          "mean_confidence": 0.457641669190847
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 26,
+          "correct": 2,
+          "errors": 24,
+          "accuracy": 0.07692307692307693,
+          "top3_correct": 7,
+          "top3_accuracy": 0.2692307692307692,
+          "mean_confidence": 0.4488036666925137
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 26,
+          "correct": 2,
+          "errors": 24,
+          "accuracy": 0.07692307692307693,
+          "top3_correct": 8,
+          "top3_accuracy": 0.3076923076923077,
+          "mean_confidence": 0.44151298014017254
+        }
+      ],
+      "script_simplex": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 26,
+          "correct": 4,
+          "errors": 22,
+          "accuracy": 0.15384615384615385,
+          "top3_correct": 10,
+          "top3_accuracy": 0.38461538461538464,
+          "mean_confidence": 0.39975606019680315
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 26,
+          "correct": 4,
+          "errors": 22,
+          "accuracy": 0.15384615384615385,
+          "top3_correct": 10,
+          "top3_accuracy": 0.38461538461538464,
+          "mean_confidence": 0.3946671405663857
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 26,
+          "correct": 4,
+          "errors": 22,
+          "accuracy": 0.15384615384615385,
+          "top3_correct": 9,
+          "top3_accuracy": 0.34615384615384615,
+          "mean_confidence": 0.385634578191317
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 26,
+          "correct": 4,
+          "errors": 22,
+          "accuracy": 0.15384615384615385,
+          "top3_correct": 9,
+          "top3_accuracy": 0.34615384615384615,
+          "mean_confidence": 0.38046571841606724
+        }
+      ],
+      "simplex": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 26,
+          "correct": 26,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.8947086953199826
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 26,
+          "correct": 26,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.8914909202318925
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 26,
+          "correct": 26,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.8947086953199826
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 26,
+          "correct": 26,
+          "errors": 0,
+          "accuracy": 1.0,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.8914909202318925
+        }
+      ],
+      "triplex": [
+        {
+          "mode": "template",
+          "records": 1,
+          "cells": 26,
+          "correct": 25,
+          "errors": 1,
+          "accuracy": 0.9615384615384616,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7648131778607001
+        },
+        {
+          "mode": "aspect",
+          "records": 1,
+          "cells": 26,
+          "correct": 25,
+          "errors": 1,
+          "accuracy": 0.9615384615384616,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7631734105256888
+        },
+        {
+          "mode": "holes",
+          "records": 1,
+          "cells": 26,
+          "correct": 25,
+          "errors": 1,
+          "accuracy": 0.9615384615384616,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7606525925489572
+        },
+        {
+          "mode": "combined",
+          "records": 1,
+          "cells": 26,
+          "correct": 25,
+          "errors": 1,
+          "accuracy": 0.9615384615384616,
+          "top3_correct": 26,
+          "top3_accuracy": 1.0,
+          "mean_confidence": 0.7590128206289731
+        }
+      ]
+    }
+  },
+  "ablation": {
+    "rows": [
+      {
+        "slice": "clean_388",
+        "mode": "template",
+        "sources": "example_1+example_2+synth_12x12",
+        "cells": 388,
+        "correct": 388,
+        "errors": 0,
+        "accuracy": 1.0,
+        "top3_correct": 388,
+        "top3_accuracy": 1.0,
+        "mean_confidence": 0.7884207726600244
+      },
+      {
+        "slice": "clean_388",
+        "mode": "aspect",
+        "sources": "example_1+example_2+synth_12x12",
+        "cells": 388,
+        "correct": 388,
+        "errors": 0,
+        "accuracy": 1.0,
+        "top3_correct": 388,
+        "top3_accuracy": 1.0,
+        "mean_confidence": 0.7835646958388004
+      },
+      {
+        "slice": "clean_388",
+        "mode": "holes",
+        "sources": "example_1+example_2+synth_12x12",
+        "cells": 388,
+        "correct": 388,
+        "errors": 0,
+        "accuracy": 1.0,
+        "top3_correct": 388,
+        "top3_accuracy": 1.0,
+        "mean_confidence": 0.7881848067813313
+      },
+      {
+        "slice": "clean_388",
+        "mode": "combined",
+        "sources": "example_1+example_2+synth_12x12",
+        "cells": 388,
+        "correct": 388,
+        "errors": 0,
+        "accuracy": 1.0,
+        "top3_correct": 388,
+        "top3_accuracy": 1.0,
+        "mean_confidence": 0.7833947831207944
+      },
+      {
+        "slice": "set_a_all_4200",
+        "mode": "template",
+        "sources": "42 synthetic degraded variants",
+        "cells": 4200,
+        "correct": 2580,
+        "errors": 1620,
+        "accuracy": 0.6142857142857143,
+        "top3_correct": 2938,
+        "top3_accuracy": 0.6995238095238095,
+        "mean_confidence": 0.6147699109074616
+      },
+      {
+        "slice": "set_a_all_4200",
+        "mode": "aspect",
+        "sources": "42 synthetic degraded variants",
+        "cells": 4200,
+        "correct": 2587,
+        "errors": 1613,
+        "accuracy": 0.6159523809523809,
+        "top3_correct": 2939,
+        "top3_accuracy": 0.6997619047619048,
+        "mean_confidence": 0.6080019758357889
+      },
+      {
+        "slice": "set_a_all_4200",
+        "mode": "holes",
+        "sources": "42 synthetic degraded variants",
+        "cells": 4200,
+        "correct": 2572,
+        "errors": 1628,
+        "accuracy": 0.6123809523809524,
+        "top3_correct": 2947,
+        "top3_accuracy": 0.7016666666666667,
+        "mean_confidence": 0.6122677210115252
+      },
+      {
+        "slice": "set_a_all_4200",
+        "mode": "combined",
+        "sources": "42 synthetic degraded variants",
+        "cells": 4200,
+        "correct": 2588,
+        "errors": 1612,
+        "accuracy": 0.6161904761904762,
+        "top3_correct": 2957,
+        "top3_accuracy": 0.704047619047619,
+        "mean_confidence": 0.605454728603363
+      },
+      {
+        "slice": "set_a_L11_800",
+        "mode": "template",
+        "sources": "8 motion-blur L=11 variants (clean + sigma10 noise)",
+        "cells": 800,
+        "correct": 628,
+        "errors": 172,
+        "accuracy": 0.785,
+        "top3_correct": 769,
+        "top3_accuracy": 0.96125,
+        "mean_confidence": 0.6069108859077096
+      },
+      {
+        "slice": "set_a_L11_800",
+        "mode": "aspect",
+        "sources": "8 motion-blur L=11 variants (clean + sigma10 noise)",
+        "cells": 800,
+        "correct": 629,
+        "errors": 171,
+        "accuracy": 0.78625,
+        "top3_correct": 771,
+        "top3_accuracy": 0.96375,
+        "mean_confidence": 0.6013798332586885
+      },
+      {
+        "slice": "set_a_L11_800",
+        "mode": "holes",
+        "sources": "8 motion-blur L=11 variants (clean + sigma10 noise)",
+        "cells": 800,
+        "correct": 609,
+        "errors": 191,
+        "accuracy": 0.76125,
+        "top3_correct": 775,
+        "top3_accuracy": 0.96875,
+        "mean_confidence": 0.6011938978359104
+      },
+      {
+        "slice": "set_a_L11_800",
+        "mode": "combined",
+        "sources": "8 motion-blur L=11 variants (clean + sigma10 noise)",
+        "cells": 800,
+        "correct": 619,
+        "errors": 181,
+        "accuracy": 0.77375,
+        "top3_correct": 779,
+        "top3_accuracy": 0.97375,
+        "mean_confidence": 0.5955446745082736
+      },
+      {
+        "slice": "micro_8fonts_208",
+        "mode": "template",
+        "sources": "8 font faces (5 library + complex_small + 2 script)",
+        "cells": 208,
+        "correct": 156,
+        "errors": 52,
+        "accuracy": 0.75,
+        "top3_correct": 173,
+        "top3_accuracy": 0.8317307692307693,
+        "mean_confidence": 0.6936056275780385
+      },
+      {
+        "slice": "micro_8fonts_208",
+        "mode": "aspect",
+        "sources": "8 font faces (5 library + complex_small + 2 script)",
+        "cells": 208,
+        "correct": 157,
+        "errors": 51,
+        "accuracy": 0.7548076923076923,
+        "top3_correct": 174,
+        "top3_accuracy": 0.8365384615384616,
+        "mean_confidence": 0.6896829668145913
+      },
+      {
+        "slice": "micro_8fonts_208",
+        "mode": "holes",
+        "sources": "8 font faces (5 library + complex_small + 2 script)",
+        "cells": 208,
+        "correct": 154,
+        "errors": 54,
+        "accuracy": 0.7403846153846154,
+        "top3_correct": 170,
+        "top3_accuracy": 0.8173076923076923,
+        "mean_confidence": 0.6879617567532338
+      },
+      {
+        "slice": "micro_8fonts_208",
+        "mode": "combined",
+        "sources": "8 font faces (5 library + complex_small + 2 script)",
+        "cells": 208,
+        "correct": 155,
+        "errors": 53,
+        "accuracy": 0.7451923076923077,
+        "top3_correct": 171,
+        "top3_accuracy": 0.8221153846153846,
+        "mean_confidence": 0.6840029990730377
+      }
+    ],
+    "best_by_slice": {
+      "clean_388": {
+        "mode": "template",
+        "correct": 388,
+        "cells": 388,
+        "accuracy": 1.0,
+        "top3_accuracy": 1.0
+      },
+      "micro_8fonts_208": {
+        "mode": "aspect",
+        "correct": 157,
+        "cells": 208,
+        "accuracy": 0.7548076923076923,
+        "top3_accuracy": 0.8365384615384616
+      },
+      "set_a_L11_800": {
+        "mode": "aspect",
+        "correct": 629,
+        "cells": 800,
+        "accuracy": 0.78625,
+        "top3_accuracy": 0.96375
+      },
+      "set_a_all_4200": {
+        "mode": "combined",
+        "correct": 2588,
+        "cells": 4200,
+        "accuracy": 0.6161904761904762,
+        "top3_accuracy": 0.704047619047619
+      }
+    }
+  },
+  "confusion": {
+    "record_count": 1165,
+    "top_pairs_by_subset": {
+      "micro_8fonts_208": [
+        {
+          "true_letter": "H",
+          "pred_letter": "W",
+          "template_count": 2,
+          "aspect_count": 2,
+          "holes_count": 2,
+          "combined_count": 2,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.8,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.21057312252964433
+        },
+        {
+          "true_letter": "V",
+          "pred_letter": "P",
+          "template_count": 2,
+          "aspect_count": 2,
+          "holes_count": 2,
+          "combined_count": 2,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 1.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.85,
+          "pred_aspect_mean": 0.7583333333333334,
+          "aspect_abs_diff": 0.09166666666666656
+        },
+        {
+          "true_letter": "U",
+          "pred_letter": "R",
+          "template_count": 2,
+          "aspect_count": 2,
+          "holes_count": 1,
+          "combined_count": 2,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 1.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.8166666666666667,
+          "pred_aspect_mean": 0.775,
+          "aspect_abs_diff": 0.04166666666666663
+        },
+        {
+          "true_letter": "G",
+          "pred_letter": "O",
+          "template_count": 1,
+          "aspect_count": 1,
+          "holes_count": 2,
+          "combined_count": 2,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 1.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.8166666666666668,
+          "pred_aspect_mean": 0.7916666666666666,
+          "aspect_abs_diff": 0.025000000000000133
+        },
+        {
+          "true_letter": "E",
+          "pred_letter": "B",
+          "template_count": 1,
+          "aspect_count": 2,
+          "holes_count": 1,
+          "combined_count": 1,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 2.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.7249999999999999,
+          "pred_aspect_mean": 0.7583333333333334,
+          "aspect_abs_diff": 0.03333333333333355
+        },
+        {
+          "true_letter": "A",
+          "pred_letter": "M",
+          "template_count": 1,
+          "aspect_count": 1,
+          "holes_count": 1,
+          "combined_count": 1,
+          "true_holes_mean": 1.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.85,
+          "pred_aspect_mean": 0.9170289855072463,
+          "aspect_abs_diff": 0.06702898550724634
+        },
+        {
+          "true_letter": "C",
+          "pred_letter": "B",
+          "template_count": 1,
+          "aspect_count": 1,
+          "holes_count": 1,
+          "combined_count": 1,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 2.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.7583333333333333,
+          "pred_aspect_mean": 0.7583333333333334,
+          "aspect_abs_diff": 1.1102230246251565e-16
+        },
+        {
+          "true_letter": "C",
+          "pred_letter": "W",
+          "template_count": 1,
+          "aspect_count": 1,
+          "holes_count": 1,
+          "combined_count": 1,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.7583333333333333,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.25223978919631107
+        },
+        {
+          "true_letter": "D",
+          "pred_letter": "S",
+          "template_count": 1,
+          "aspect_count": 1,
+          "holes_count": 1,
+          "combined_count": 1,
+          "true_holes_mean": 1.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.7666666666666668,
+          "pred_aspect_mean": 0.6833333333333333,
+          "aspect_abs_diff": 0.08333333333333348
+        },
+        {
+          "true_letter": "D",
+          "pred_letter": "Z",
+          "template_count": 1,
+          "aspect_count": 1,
+          "holes_count": 1,
+          "combined_count": 1,
+          "true_holes_mean": 1.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.7666666666666668,
+          "pred_aspect_mean": 0.6916666666666667,
+          "aspect_abs_diff": 0.07500000000000018
+        }
+      ],
+      "set_a_L11_800": [
+        {
+          "true_letter": "S",
+          "pred_letter": "W",
+          "template_count": 22,
+          "aspect_count": 11,
+          "holes_count": 28,
+          "combined_count": 21,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.6833333333333333,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.327239789196311
+        },
+        {
+          "true_letter": "C",
+          "pred_letter": "Q",
+          "template_count": 25,
+          "aspect_count": 25,
+          "holes_count": 18,
+          "combined_count": 18,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 1.4,
+          "holes_differ": true,
+          "true_aspect_mean": 0.7583333333333333,
+          "pred_aspect_mean": 0.6833333333333333,
+          "aspect_abs_diff": 0.07499999999999996
+        },
+        {
+          "true_letter": "U",
+          "pred_letter": "M",
+          "template_count": 14,
+          "aspect_count": 14,
+          "holes_count": 17,
+          "combined_count": 17,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.8166666666666667,
+          "pred_aspect_mean": 0.9170289855072463,
+          "aspect_abs_diff": 0.10036231884057967
+        },
+        {
+          "true_letter": "H",
+          "pred_letter": "N",
+          "template_count": 13,
+          "aspect_count": 12,
+          "holes_count": 13,
+          "combined_count": 12,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.8,
+          "pred_aspect_mean": 0.8,
+          "aspect_abs_diff": 0.0
+        },
+        {
+          "true_letter": "D",
+          "pred_letter": "O",
+          "template_count": 8,
+          "aspect_count": 12,
+          "holes_count": 8,
+          "combined_count": 12,
+          "true_holes_mean": 1.0,
+          "pred_holes_mean": 1.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.7666666666666668,
+          "pred_aspect_mean": 0.7916666666666666,
+          "aspect_abs_diff": 0.0249999999999998
+        },
+        {
+          "true_letter": "R",
+          "pred_letter": "W",
+          "template_count": 0,
+          "aspect_count": 0,
+          "holes_count": 11,
+          "combined_count": 12,
+          "true_holes_mean": 1.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.775,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.23557312252964435
+        },
+        {
+          "true_letter": "B",
+          "pred_letter": "W",
+          "template_count": 11,
+          "aspect_count": 11,
+          "holes_count": 11,
+          "combined_count": 11,
+          "true_holes_mean": 2.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.7583333333333334,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.25223978919631096
+        },
+        {
+          "true_letter": "E",
+          "pred_letter": "X",
+          "template_count": 6,
+          "aspect_count": 8,
+          "holes_count": 8,
+          "combined_count": 11,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.7249999999999999,
+          "pred_aspect_mean": 0.7583333333333333,
+          "aspect_abs_diff": 0.03333333333333344
+        },
+        {
+          "true_letter": "G",
+          "pred_letter": "Q",
+          "template_count": 12,
+          "aspect_count": 12,
+          "holes_count": 11,
+          "combined_count": 10,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 1.4,
+          "holes_differ": true,
+          "true_aspect_mean": 0.8166666666666668,
+          "pred_aspect_mean": 0.6833333333333333,
+          "aspect_abs_diff": 0.13333333333333341
+        },
+        {
+          "true_letter": "G",
+          "pred_letter": "O",
+          "template_count": 4,
+          "aspect_count": 4,
+          "holes_count": 9,
+          "combined_count": 10,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 1.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.8166666666666668,
+          "pred_aspect_mean": 0.7916666666666666,
+          "aspect_abs_diff": 0.025000000000000133
+        }
+      ],
+      "set_a_all_4200": [
+        {
+          "true_letter": "R",
+          "pred_letter": "W",
+          "template_count": 127,
+          "aspect_count": 124,
+          "holes_count": 148,
+          "combined_count": 145,
+          "true_holes_mean": 1.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.775,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.23557312252964435
+        },
+        {
+          "true_letter": "S",
+          "pred_letter": "W",
+          "template_count": 127,
+          "aspect_count": 106,
+          "holes_count": 150,
+          "combined_count": 136,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.6833333333333333,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.327239789196311
+        },
+        {
+          "true_letter": "B",
+          "pred_letter": "W",
+          "template_count": 69,
+          "aspect_count": 71,
+          "holes_count": 76,
+          "combined_count": 78,
+          "true_holes_mean": 2.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.7583333333333334,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.25223978919631096
+        },
+        {
+          "true_letter": "D",
+          "pred_letter": "W",
+          "template_count": 50,
+          "aspect_count": 49,
+          "holes_count": 54,
+          "combined_count": 53,
+          "true_holes_mean": 1.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": true,
+          "true_aspect_mean": 0.7666666666666668,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.24390645586297754
+        },
+        {
+          "true_letter": "E",
+          "pred_letter": "W",
+          "template_count": 46,
+          "aspect_count": 41,
+          "holes_count": 46,
+          "combined_count": 41,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.7249999999999999,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.2855731225296445
+        },
+        {
+          "true_letter": "N",
+          "pred_letter": "W",
+          "template_count": 37,
+          "aspect_count": 39,
+          "holes_count": 37,
+          "combined_count": 39,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.8,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.21057312252964433
+        },
+        {
+          "true_letter": "C",
+          "pred_letter": "W",
+          "template_count": 35,
+          "aspect_count": 35,
+          "holes_count": 43,
+          "combined_count": 39,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.7583333333333333,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.25223978919631107
+        },
+        {
+          "true_letter": "E",
+          "pred_letter": "J",
+          "template_count": 27,
+          "aspect_count": 29,
+          "holes_count": 38,
+          "combined_count": 37,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.7249999999999999,
+          "pred_aspect_mean": 0.525,
+          "aspect_abs_diff": 0.19999999999999984
+        },
+        {
+          "true_letter": "U",
+          "pred_letter": "W",
+          "template_count": 36,
+          "aspect_count": 36,
+          "holes_count": 36,
+          "combined_count": 36,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.8166666666666667,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.19390645586297772
+        },
+        {
+          "true_letter": "G",
+          "pred_letter": "W",
+          "template_count": 34,
+          "aspect_count": 35,
+          "holes_count": 34,
+          "combined_count": 34,
+          "true_holes_mean": 0.0,
+          "pred_holes_mean": 0.0,
+          "holes_differ": false,
+          "true_aspect_mean": 0.8166666666666668,
+          "pred_aspect_mean": 1.0105731225296444,
+          "aspect_abs_diff": 0.1939064558629776
+        }
+      ]
+    }
+  },
+  "error_examples": {
+    "count": 12,
+    "specimens": [
+      {
+        "specimen_id": "E01",
+        "variant_label": "motion_blur_L11_a135",
+        "row": 0,
+        "col": 2,
+        "true_letter": "S",
+        "pred_letter": "W",
+        "confidence": 0.48480817675590515,
+        "top3": [
+          [
+            "W",
+            0.48480817675590515
+          ],
+          [
+            "S",
+            0.48182952404022217
+          ],
+          [
+            "J",
+            0.47944673895835876
+          ]
+        ],
+        "glyph_aspect": 0.75,
+        "glyph_holes": 0,
+        "template_pred": "W",
+        "aspect_pred": "W",
+        "holes_pred": "W",
+        "modes_correct": ""
+      },
+      {
+        "specimen_id": "E02",
+        "variant_label": "motion_blur_L11_a135",
+        "row": 1,
+        "col": 4,
+        "true_letter": "C",
+        "pred_letter": "Q",
+        "confidence": 0.47129055857658386,
+        "top3": [
+          [
+            "Q",
+            0.47129055857658386
+          ],
+          [
+            "C",
+            0.4709221124649048
+          ],
+          [
+            "G",
+            0.45487838983535767
+          ]
+        ],
+        "glyph_aspect": 0.8333333333333334,
+        "glyph_holes": 0,
+        "template_pred": "Q",
+        "aspect_pred": "Q",
+        "holes_pred": "Q",
+        "modes_correct": ""
+      },
+      {
+        "specimen_id": "E03",
+        "variant_label": "motion_blur_L11_a0",
+        "row": 2,
+        "col": 3,
+        "true_letter": "U",
+        "pred_letter": "M",
+        "confidence": 0.5716100931167603,
+        "top3": [
+          [
+            "M",
+            0.5716100931167603
+          ],
+          [
+            "U",
+            0.48051634430885315
+          ],
+          [
+            "H",
+            0.4768137037754059
+          ]
+        ],
+        "glyph_aspect": 0.9583333333333334,
+        "glyph_holes": 0,
+        "template_pred": "M",
+        "aspect_pred": "M",
+        "holes_pred": "M",
+        "modes_correct": ""
+      },
+      {
+        "specimen_id": "E04",
+        "variant_label": "motion_blur_L11_a135",
+        "row": 1,
+        "col": 6,
+        "true_letter": "R",
+        "pred_letter": "W",
+        "confidence": 0.531333863735199,
+        "top3": [
+          [
+            "W",
+            0.531333863735199
+          ],
+          [
+            "N",
+            0.5236492156982422
+          ],
+          [
+            "R",
+            0.5184105634689331
+          ]
+        ],
+        "glyph_aspect": 0.8333333333333334,
+        "glyph_holes": 0,
+        "template_pred": "R",
+        "aspect_pred": "R",
+        "holes_pred": "W",
+        "modes_correct": "template;aspect"
+      },
+      {
+        "specimen_id": "E05",
+        "variant_label": "motion_blur_L11_a135",
+        "row": 1,
+        "col": 3,
+        "true_letter": "H",
+        "pred_letter": "N",
+        "confidence": 0.5994575619697571,
+        "top3": [
+          [
+            "N",
+            0.5994575619697571
+          ],
+          [
+            "H",
+            0.5485572814941406
+          ],
+          [
+            "W",
+            0.4916166365146637
+          ]
+        ],
+        "glyph_aspect": 0.8333333333333334,
+        "glyph_holes": 0,
+        "template_pred": "N",
+        "aspect_pred": "N",
+        "holes_pred": "N",
+        "modes_correct": ""
+      },
+      {
+        "specimen_id": "E06",
+        "variant_label": "motion_blur_L11_a135",
+        "row": 2,
+        "col": 2,
+        "true_letter": "D",
+        "pred_letter": "O",
+        "confidence": 0.5958916544914246,
+        "top3": [
+          [
+            "O",
+            0.5958916544914246
+          ],
+          [
+            "D",
+            0.591197669506073
+          ],
+          [
+            "Q",
+            0.5365362167358398
+          ]
+        ],
+        "glyph_aspect": 0.8333333333333334,
+        "glyph_holes": 1,
+        "template_pred": "O",
+        "aspect_pred": "O",
+        "holes_pred": "O",
+        "modes_correct": ""
+      },
+      {
+        "specimen_id": "E07",
+        "variant_label": "motion_blur_L11_a45",
+        "row": 0,
+        "col": 3,
+        "true_letter": "B",
+        "pred_letter": "W",
+        "confidence": 0.5318934917449951,
+        "top3": [
+          [
+            "W",
+            0.5318934917449951
+          ],
+          [
+            "B",
+            0.521750807762146
+          ],
+          [
+            "O",
+            0.5135417580604553
+          ]
+        ],
+        "glyph_aspect": 0.8333333333333334,
+        "glyph_holes": 1,
+        "template_pred": "W",
+        "aspect_pred": "W",
+        "holes_pred": "W",
+        "modes_correct": ""
+      },
+      {
+        "specimen_id": "E08",
+        "variant_label": "motion_blur_L11_a135_g10",
+        "row": 5,
+        "col": 1,
+        "true_letter": "E",
+        "pred_letter": "X",
+        "confidence": 0.4881996810436249,
+        "top3": [
+          [
+            "X",
+            0.4881996810436249
+          ],
+          [
+            "K",
+            0.48500990867614746
+          ],
+          [
+            "S",
+            0.473097026348114
+          ]
+        ],
+        "glyph_aspect": 0.75,
+        "glyph_holes": 0,
+        "template_pred": "X",
+        "aspect_pred": "X",
+        "holes_pred": "X",
+        "modes_correct": ""
+      },
+      {
+        "specimen_id": "E09",
+        "variant_label": "motion_blur_L11_a45",
+        "row": 7,
+        "col": 4,
+        "true_letter": "G",
+        "pred_letter": "Q",
+        "confidence": 0.5560545921325684,
+        "top3": [
+          [
+            "Q",
+            0.5560545921325684
+          ],
+          [
+            "G",
+            0.5454192161560059
+          ],
+          [
+            "O",
+            0.5244590640068054
+          ]
+        ],
+        "glyph_aspect": 0.9166666666666666,
+        "glyph_holes": 0,
+        "template_pred": "Q",
+        "aspect_pred": "Q",
+        "holes_pred": "Q",
+        "modes_correct": ""
+      },
+      {
+        "specimen_id": "E10",
+        "variant_label": "motion_blur_L11_a135",
+        "row": 0,
+        "col": 6,
+        "true_letter": "G",
+        "pred_letter": "O",
+        "confidence": 0.5177411437034607,
+        "top3": [
+          [
+            "O",
+            0.5177411437034607
+          ],
+          [
+            "Q",
+            0.514572024345398
+          ],
+          [
+            "G",
+            0.5011383891105652
+          ]
+        ],
+        "glyph_aspect": 0.9166666666666666,
+        "glyph_holes": 1,
+        "template_pred": "G",
+        "aspect_pred": "G",
+        "holes_pred": "O",
+        "modes_correct": "template;aspect"
+      },
+      {
+        "specimen_id": "E11",
+        "variant_label": "motion_blur_L11_a135_g10",
+        "row": 6,
+        "col": 3,
+        "true_letter": "R",
+        "pred_letter": "K",
+        "confidence": 0.5085892677307129,
+        "top3": [
+          [
+            "K",
+            0.5085892677307129
+          ],
+          [
+            "N",
+            0.5057975649833679
+          ],
+          [
+            "R",
+            0.505006730556488
+          ]
+        ],
+        "glyph_aspect": 0.875,
+        "glyph_holes": 0,
+        "template_pred": "R",
+        "aspect_pred": "R",
+        "holes_pred": "K",
+        "modes_correct": "template;aspect"
+      },
+      {
+        "specimen_id": "E12",
+        "variant_label": "motion_blur_L11_a135",
+        "row": 2,
+        "col": 5,
+        "true_letter": "S",
+        "pred_letter": "J",
+        "confidence": 0.4891669750213623,
+        "top3": [
+          [
+            "J",
+            0.4891669750213623
+          ],
+          [
+            "W",
+            0.48612773418426514
+          ],
+          [
+            "S",
+            0.4824110269546509
+          ]
+        ],
+        "glyph_aspect": 0.75,
+        "glyph_holes": 0,
+        "template_pred": "J",
+        "aspect_pred": "J",
+        "holes_pred": "J",
+        "modes_correct": ""
+      }
+    ]
+  },
+  "orientation": {
+    "trials": 8,
+    "selected_correct": 8,
+    "confidence_only_correct": 8,
+    "total_decode_mismatches": 0,
+    "rows": [
+      {
+        "sheet_id": "example_1_10x10",
+        "input_rotation_deg": 0,
+        "expected_rotation_deg": 0,
+        "selected_rotation_deg": 0,
+        "orientation_correct": true,
+        "confidence_only_rotation_deg": 0,
+        "confidence_only_correct": true,
+        "found_count": 8,
+        "expected_present_words": 8,
+        "exact_found_count": 8,
+        "doubtful_count": 0,
+        "word_count_correct": true,
+        "decode_mismatches": 0,
+        "trial_found": {
+          "0": 8,
+          "90": 0,
+          "180": 0,
+          "270": 0
+        }
+      },
+      {
+        "sheet_id": "example_1_10x10",
+        "input_rotation_deg": 90,
+        "expected_rotation_deg": 90,
+        "selected_rotation_deg": 90,
+        "orientation_correct": true,
+        "confidence_only_rotation_deg": 90,
+        "confidence_only_correct": true,
+        "found_count": 8,
+        "expected_present_words": 8,
+        "exact_found_count": 8,
+        "doubtful_count": 0,
+        "word_count_correct": true,
+        "decode_mismatches": 0,
+        "trial_found": {
+          "0": 0,
+          "90": 8,
+          "180": 0,
+          "270": 0
+        }
+      },
+      {
+        "sheet_id": "example_1_10x10",
+        "input_rotation_deg": 180,
+        "expected_rotation_deg": 180,
+        "selected_rotation_deg": 180,
+        "orientation_correct": true,
+        "confidence_only_rotation_deg": 180,
+        "confidence_only_correct": true,
+        "found_count": 8,
+        "expected_present_words": 8,
+        "exact_found_count": 8,
+        "doubtful_count": 0,
+        "word_count_correct": true,
+        "decode_mismatches": 0,
+        "trial_found": {
+          "0": 0,
+          "90": 0,
+          "180": 8,
+          "270": 0
+        }
+      },
+      {
+        "sheet_id": "example_1_10x10",
+        "input_rotation_deg": 270,
+        "expected_rotation_deg": 270,
+        "selected_rotation_deg": 270,
+        "orientation_correct": true,
+        "confidence_only_rotation_deg": 270,
+        "confidence_only_correct": true,
+        "found_count": 8,
+        "expected_present_words": 8,
+        "exact_found_count": 8,
+        "doubtful_count": 0,
+        "word_count_correct": true,
+        "decode_mismatches": 0,
+        "trial_found": {
+          "0": 0,
+          "90": 0,
+          "180": 0,
+          "270": 8
+        }
+      },
+      {
+        "sheet_id": "synth_12x12",
+        "input_rotation_deg": 0,
+        "expected_rotation_deg": 0,
+        "selected_rotation_deg": 0,
+        "orientation_correct": true,
+        "confidence_only_rotation_deg": 0,
+        "confidence_only_correct": true,
+        "found_count": 9,
+        "expected_present_words": 9,
+        "exact_found_count": 9,
+        "doubtful_count": 0,
+        "word_count_correct": true,
+        "decode_mismatches": 0,
+        "trial_found": {
+          "0": 9,
+          "90": 0,
+          "180": 0,
+          "270": 0
+        }
+      },
+      {
+        "sheet_id": "synth_12x12",
+        "input_rotation_deg": 90,
+        "expected_rotation_deg": 90,
+        "selected_rotation_deg": 90,
+        "orientation_correct": true,
+        "confidence_only_rotation_deg": 90,
+        "confidence_only_correct": true,
+        "found_count": 9,
+        "expected_present_words": 9,
+        "exact_found_count": 9,
+        "doubtful_count": 0,
+        "word_count_correct": true,
+        "decode_mismatches": 0,
+        "trial_found": {
+          "0": 0,
+          "90": 9,
+          "180": 0,
+          "270": 0
+        }
+      },
+      {
+        "sheet_id": "synth_12x12",
+        "input_rotation_deg": 180,
+        "expected_rotation_deg": 180,
+        "selected_rotation_deg": 180,
+        "orientation_correct": true,
+        "confidence_only_rotation_deg": 180,
+        "confidence_only_correct": true,
+        "found_count": 9,
+        "expected_present_words": 9,
+        "exact_found_count": 9,
+        "doubtful_count": 0,
+        "word_count_correct": true,
+        "decode_mismatches": 0,
+        "trial_found": {
+          "0": 0,
+          "90": 0,
+          "180": 9,
+          "270": 0
+        }
+      },
+      {
+        "sheet_id": "synth_12x12",
+        "input_rotation_deg": 270,
+        "expected_rotation_deg": 270,
+        "selected_rotation_deg": 270,
+        "orientation_correct": true,
+        "confidence_only_rotation_deg": 270,
+        "confidence_only_correct": true,
+        "found_count": 9,
+        "expected_present_words": 9,
+        "exact_found_count": 9,
+        "doubtful_count": 0,
+        "word_count_correct": true,
+        "decode_mismatches": 0,
+        "trial_found": {
+          "0": 0,
+          "90": 0,
+          "180": 0,
+          "270": 9
+        }
+      }
+    ]
+  },
+  "search_checks": {
+    "total": 23,
+    "passed": 23,
+    "failed": [],
+    "checks": [
+      {
+        "check_name": "direction_E",
+        "category": "eight_directions",
+        "passed": true
+      },
+      {
+        "check_name": "direction_SE",
+        "category": "eight_directions",
+        "passed": true
+      },
+      {
+        "check_name": "direction_S",
+        "category": "eight_directions",
+        "passed": true
+      },
+      {
+        "check_name": "direction_SW",
+        "category": "eight_directions",
+        "passed": true
+      },
+      {
+        "check_name": "direction_W",
+        "category": "eight_directions",
+        "passed": true
+      },
+      {
+        "check_name": "direction_NW",
+        "category": "eight_directions",
+        "passed": true
+      },
+      {
+        "check_name": "direction_N",
+        "category": "eight_directions",
+        "passed": true
+      },
+      {
+        "check_name": "direction_NE",
+        "category": "eight_directions",
+        "passed": true
+      },
+      {
+        "check_name": "repeated_word_in_list",
+        "category": "word_list",
+        "passed": true
+      },
+      {
+        "check_name": "intersecting_words",
+        "category": "special_cases",
+        "passed": true
+      },
+      {
+        "check_name": "repeated_grid_occurrence",
+        "category": "special_cases",
+        "passed": true
+      },
+      {
+        "check_name": "palindrome_once",
+        "category": "special_cases",
+        "passed": true
+      },
+      {
+        "check_name": "palindrome_multiple",
+        "category": "special_cases",
+        "passed": true
+      },
+      {
+        "check_name": "tolerant_one_substitution",
+        "category": "tolerant_search",
+        "passed": true
+      },
+      {
+        "check_name": "tolerant_two_substitutions",
+        "category": "tolerant_search",
+        "passed": true
+      },
+      {
+        "check_name": "tolerant_limit_three_rejected",
+        "category": "tolerant_negative_gate",
+        "passed": true
+      },
+      {
+        "check_name": "tolerant_high_confidence_rejected",
+        "category": "tolerant_negative_gate",
+        "passed": true
+      },
+      {
+        "check_name": "tolerant_weak_candidate_rejected",
+        "category": "tolerant_negative_gate",
+        "passed": true
+      },
+      {
+        "check_name": "tolerant_unsupported_candidate_rejected",
+        "category": "tolerant_negative_gate",
+        "passed": true
+      },
+      {
+        "check_name": "tolerant_unknown_cell_rejected",
+        "category": "tolerant_negative_gate",
+        "passed": true
+      },
+      {
+        "check_name": "absent_word_rejected",
+        "category": "tolerant_negative_gate",
+        "passed": true
+      },
+      {
+        "check_name": "search_words_tolerant_switch",
+        "category": "tolerant_search",
+        "passed": true
+      },
+      {
+        "check_name": "orientation_words_over_confidence",
+        "category": "orientation",
+        "passed": true
+      }
+    ]
+  },
+  "search_eval": {
+    "groups": {
+      "reference": {
+        "tolerant_false": {
+          "datasets": 3,
+          "detected_datasets": 3,
+          "expected_present_total": 25,
+          "present_exact_found": 25,
+          "present_doubt_found": 0,
+          "present_found_total": 25,
+          "present_missing_total": 0,
+          "absent_target_total": 2,
+          "absent_target_found": 0,
+          "absent_target_doubt": 0,
+          "datasets_with_missing": [],
+          "datasets_with_absent_claims": []
+        },
+        "tolerant_true": {
+          "datasets": 3,
+          "detected_datasets": 3,
+          "expected_present_total": 25,
+          "present_exact_found": 25,
+          "present_doubt_found": 0,
+          "present_found_total": 25,
+          "present_missing_total": 0,
+          "absent_target_total": 2,
+          "absent_target_found": 0,
+          "absent_target_doubt": 0,
+          "datasets_with_missing": [],
+          "datasets_with_absent_claims": []
+        }
+      },
+      "snapshot": {
+        "tolerant_false": {
+          "datasets": 10,
+          "detected_datasets": 10,
+          "expected_present_total": 80,
+          "present_exact_found": 72,
+          "present_doubt_found": 0,
+          "present_found_total": 72,
+          "present_missing_total": 8,
+          "absent_target_total": 10,
+          "absent_target_found": 0,
+          "absent_target_doubt": 0,
+          "datasets_with_missing": [
+            {
+              "dataset": "motion_blur",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            }
+          ],
+          "datasets_with_absent_claims": []
+        },
+        "tolerant_true": {
+          "datasets": 10,
+          "detected_datasets": 10,
+          "expected_present_total": 80,
+          "present_exact_found": 72,
+          "present_doubt_found": 0,
+          "present_found_total": 72,
+          "present_missing_total": 8,
+          "absent_target_total": 10,
+          "absent_target_found": 0,
+          "absent_target_doubt": 0,
+          "datasets_with_missing": [
+            {
+              "dataset": "motion_blur",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            }
+          ],
+          "datasets_with_absent_claims": []
+        }
+      },
+      "set_a_degraded": {
+        "tolerant_false": {
+          "datasets": 42,
+          "detected_datasets": 42,
+          "expected_present_total": 336,
+          "present_exact_found": 172,
+          "present_doubt_found": 0,
+          "present_found_total": 172,
+          "present_missing_total": 164,
+          "absent_target_total": 42,
+          "absent_target_found": 0,
+          "absent_target_doubt": 0,
+          "datasets_with_missing": [
+            {
+              "dataset": "motion_blur_L11_a0",
+              "missing_words": [
+                "KERNEL",
+                "CORNER",
+                "VISION"
+              ],
+              "found_count": 5,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L11_a0_g10",
+              "missing_words": [
+                "KERNEL",
+                "CORNER",
+                "VISION"
+              ],
+              "found_count": 5,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L11_a135",
+              "missing_words": [
+                "CAMERA",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "EDGE"
+              ],
+              "found_count": 2,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L11_a135_g10",
+              "missing_words": [
+                "FILTER",
+                "CORNER",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 4,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L11_a45",
+              "missing_words": [
+                "CAMERA",
+                "CORNER",
+                "EDGE"
+              ],
+              "found_count": 5,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L11_a45_g10",
+              "missing_words": [
+                "CAMERA",
+                "FILTER",
+                "CORNER",
+                "EDGE"
+              ],
+              "found_count": 4,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L11_a90",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "CORNER",
+                "VISION",
+                "EDGE"
+              ],
+              "found_count": 2,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L11_a90_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "EDGE"
+              ],
+              "found_count": 1,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L21_a0",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 90
+            },
+            {
+              "dataset": "motion_blur_L21_a0_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 90
+            },
+            {
+              "dataset": "motion_blur_L21_a135",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L21_a135_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L21_a45",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L21_a45_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L21_a90",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L21_a90_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L31_a0",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 270
+            },
+            {
+              "dataset": "motion_blur_L31_a0_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 270
+            },
+            {
+              "dataset": "motion_blur_L31_a135",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L31_a135_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L31_a45",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L31_a45_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L31_a90",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L31_a90_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            }
+          ],
+          "datasets_with_absent_claims": []
+        },
+        "tolerant_true": {
+          "datasets": 42,
+          "detected_datasets": 42,
+          "expected_present_total": 336,
+          "present_exact_found": 172,
+          "present_doubt_found": 26,
+          "present_found_total": 198,
+          "present_missing_total": 138,
+          "absent_target_total": 42,
+          "absent_target_found": 0,
+          "absent_target_doubt": 0,
+          "datasets_with_missing": [
+            {
+              "dataset": "motion_blur_L11_a90",
+              "missing_words": [
+                "PIXEL",
+                "KERNEL",
+                "VISION",
+                "EDGE"
+              ],
+              "found_count": 4,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L11_a90_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "CORNER",
+                "VISION",
+                "EDGE"
+              ],
+              "found_count": 2,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L21_a0",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 90
+            },
+            {
+              "dataset": "motion_blur_L21_a0_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 90
+            },
+            {
+              "dataset": "motion_blur_L21_a135",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L21_a135_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L21_a45",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L21_a45_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L21_a90",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L21_a90_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L31_a0",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 270
+            },
+            {
+              "dataset": "motion_blur_L31_a0_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 270
+            },
+            {
+              "dataset": "motion_blur_L31_a135",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L31_a135_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L31_a45",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L31_a45_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 0
+            },
+            {
+              "dataset": "motion_blur_L31_a90",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            },
+            {
+              "dataset": "motion_blur_L31_a90_g10",
+              "missing_words": [
+                "CAMERA",
+                "PIXEL",
+                "KERNEL",
+                "FILTER",
+                "CORNER",
+                "VISION",
+                "MATRIX",
+                "EDGE"
+              ],
+              "found_count": 0,
+              "expected_present_count": 8,
+              "orientation_deg": 180
+            }
+          ],
+          "datasets_with_absent_claims": []
+        }
+      }
+    },
+    "reference_details": [
+      {
+        "dataset_group": "reference",
+        "dataset": "example_1",
+        "source_kind": "provided_reference_sheet",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "reference",
+        "dataset": "example_1",
+        "source_kind": "provided_reference_sheet",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "reference",
+        "dataset": "example_2",
+        "source_kind": "provided_perspective_photo",
+        "rows": 12,
+        "cols": 12,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "reference",
+        "dataset": "example_2",
+        "source_kind": "provided_perspective_photo",
+        "rows": 12,
+        "cols": 12,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "reference",
+        "dataset": "synth_12x12",
+        "source_kind": "synthetic_rendered_sheet",
+        "rows": 12,
+        "cols": 12,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 9,
+        "present_exact_found": 9,
+        "present_found": 9,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 0,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 9,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "reference",
+        "dataset": "synth_12x12",
+        "source_kind": "synthetic_rendered_sheet",
+        "rows": 12,
+        "cols": 12,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 9,
+        "present_exact_found": 9,
+        "present_found": 9,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 0,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 9,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "frontal_even_near",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "frontal_even_near",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "frontal_even_far",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "frontal_even_far",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "rotated_plus20",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "rotated_plus20",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "rotated_minus30",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "rotated_minus30",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "rotated_90",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 270,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "rotated_90",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 270,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "perspective_tilt_35",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "perspective_tilt_35",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "dim_lighting",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "dim_lighting",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "side_light_half_shadow",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "side_light_half_shadow",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "mixed_warm_lighting",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "mixed_warm_lighting",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 8,
+        "present_found": 8,
+        "present_doubt": 0,
+        "missing_present": 0,
+        "missing_present_words": "",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 8,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "motion_blur",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": false,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 0,
+        "present_found": 0,
+        "present_doubt": 0,
+        "missing_present": 8,
+        "missing_present_words": "CAMERA;PIXEL;KERNEL;FILTER;CORNER;VISION;MATRIX;EDGE",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 0,
+        "doubtful_count": 0
+      },
+      {
+        "dataset_group": "snapshot",
+        "dataset": "motion_blur",
+        "source_kind": "synthetic_scene",
+        "rows": 10,
+        "cols": 10,
+        "orientation_deg": 0,
+        "tolerant": true,
+        "total_words": 9,
+        "expected_present_count": 8,
+        "present_exact_found": 0,
+        "present_found": 0,
+        "present_doubt": 0,
+        "missing_present": 8,
+        "missing_present_words": "CAMERA;PIXEL;KERNEL;FILTER;CORNER;VISION;MATRIX;EDGE",
+        "absent_target_count": 1,
+        "absent_target_found": 0,
+        "absent_target_doubt": 0,
+        "absent_target_words_found": "",
+        "exact_found_count": 0,
+        "doubtful_count": 0
+      }
+    ]
+  },
+  "search_words": {
+    "example_1|tolerant=False": {
+      "dataset": "example_1",
+      "tolerant": false,
+      "words": 9,
+      "found": 8,
+      "doubt": 0,
+      "present_gt": 8,
+      "present_found": 8,
+      "present_found_placement_matches_gt": 8,
+      "absent_found": 0,
+      "duplicates": [],
+      "doubtful_words": []
+    },
+    "example_1|tolerant=True": {
+      "dataset": "example_1",
+      "tolerant": true,
+      "words": 9,
+      "found": 8,
+      "doubt": 0,
+      "present_gt": 8,
+      "present_found": 8,
+      "present_found_placement_matches_gt": 8,
+      "absent_found": 0,
+      "duplicates": [],
+      "doubtful_words": []
+    },
+    "example_2|tolerant=False": {
+      "dataset": "example_2",
+      "tolerant": false,
+      "words": 9,
+      "found": 8,
+      "doubt": 0,
+      "present_gt": 8,
+      "present_found": 8,
+      "present_found_placement_matches_gt": 8,
+      "absent_found": 0,
+      "duplicates": [],
+      "doubtful_words": []
+    },
+    "example_2|tolerant=True": {
+      "dataset": "example_2",
+      "tolerant": true,
+      "words": 9,
+      "found": 8,
+      "doubt": 0,
+      "present_gt": 8,
+      "present_found": 8,
+      "present_found_placement_matches_gt": 8,
+      "absent_found": 0,
+      "duplicates": [],
+      "doubtful_words": []
+    },
+    "synth_12x12|tolerant=False": {
+      "dataset": "synth_12x12",
+      "tolerant": false,
+      "words": 9,
+      "found": 9,
+      "doubt": 0,
+      "present_gt": 9,
+      "present_found": 9,
+      "present_found_placement_matches_gt": 9,
+      "absent_found": 0,
+      "duplicates": [],
+      "doubtful_words": []
+    },
+    "synth_12x12|tolerant=True": {
+      "dataset": "synth_12x12",
+      "tolerant": true,
+      "words": 9,
+      "found": 9,
+      "doubt": 0,
+      "present_gt": 9,
+      "present_found": 9,
+      "present_found_placement_matches_gt": 9,
+      "absent_found": 0,
+      "duplicates": [],
+      "doubtful_words": []
+    }
+  },
+  "negatives": {
+    "by_group": {
+      "reference": {
+        "datasets": 3,
+        "checks": 32,
+        "absent_target_checks": 2,
+        "absent_target_tolerant_claims": 0,
+        "decoy_checks": 30,
+        "decoy_rejected": 30,
+        "decoy_exact_claims": 0,
+        "decoy_found_with_doubt_claims": 0,
+        "decoy_claims": []
+      },
+      "set_a_L11": {
+        "datasets": 8,
+        "checks": 88,
+        "absent_target_checks": 8,
+        "absent_target_tolerant_claims": 0,
+        "decoy_checks": 80,
+        "decoy_rejected": 69,
+        "decoy_exact_claims": 3,
+        "decoy_found_with_doubt_claims": 8,
+        "decoy_claims": [
+          {
+            "dataset": "motion_blur_L11_a0",
+            "word": "VISIOM",
+            "classification": "exact_found",
+            "doubt": false,
+            "substitutions": ""
+          },
+          {
+            "dataset": "motion_blur_L11_a0",
+            "word": "EDGF",
+            "classification": "found_with_doubt",
+            "doubt": true,
+            "substitutions": "(4,7):O>D@rank3,conf=0.572,score=0.495;(5,6):S>G@rank3,conf=0.635,score=0.558"
+          },
+          {
+            "dataset": "motion_blur_L11_a0",
+            "word": "MATRJK",
+            "classification": "found_with_doubt",
+            "doubt": true,
+            "substitutions": "(7,2):I>J@rank2,conf=0.640,score=0.583;(8,1):X>K@rank2,conf=0.561,score=0.521"
+          },
+          {
+            "dataset": "motion_blur_L11_a90",
+            "word": "CORNEK",
+            "classification": "exact_found",
+            "doubt": false,
+            "substitutions": ""
+          },
+          {
+            "dataset": "motion_blur_L11_a135",
+            "word": "VISIOM",
+            "classification": "found_with_doubt",
+            "doubt": true,
+            "substitutions": "(6,7):W>S@rank2,conf=0.489,score=0.469;(3,7):N>M@rank2,conf=0.602,score=0.547"
+          },
+          {
+            "dataset": "motion_blur_L11_a135",
+            "word": "PIXFL",
+            "classification": "found_with_doubt",
+            "doubt": true,
+            "substitutions": "(8,0):E>F@rank3,conf=0.533,score=0.492"
+          },
+          {
+            "dataset": "motion_blur_L11_a0_g10",
+            "word": "VISIOM",
+            "classification": "exact_found",
+            "doubt": false,
+            "substitutions": ""
+          },
+          {
+            "dataset": "motion_blur_L11_a0_g10",
+            "word": "EDGF",
+            "classification": "found_with_doubt",
+            "doubt": true,
+            "substitutions": "(4,7):O>D@rank3,conf=0.578,score=0.501;(5,6):S>G@rank2,conf=0.628,score=0.564"
+          },
+          {
+            "dataset": "motion_blur_L11_a0_g10",
+            "word": "MATRJK",
+            "classification": "found_with_doubt",
+            "doubt": true,
+            "substitutions": "(7,2):I>J@rank2,conf=0.637,score=0.577;(8,1):X>K@rank2,conf=0.569,score=0.515"
+          },
+          {
+            "dataset": "motion_blur_L11_a135_g10",
+            "word": "VISIOM",
+            "classification": "found_with_doubt",
+            "doubt": true,
+            "substitutions": "(3,7):N>M@rank3,conf=0.579,score=0.493"
+          },
+          {
+            "dataset": "motion_blur_L11_a135_g10",
+            "word": "PIXFL",
+            "classification": "found_with_doubt",
+            "doubt": true,
+            "substitutions": "(8,0):E>F@rank3,conf=0.550,score=0.499"
+          }
+        ]
+      },
+      "snapshot": {
+        "datasets": 10,
+        "checks": 110,
+        "absent_target_checks": 10,
+        "absent_target_tolerant_claims": 0,
+        "decoy_checks": 100,
+        "decoy_rejected": 99,
+        "decoy_exact_claims": 0,
+        "decoy_found_with_doubt_claims": 1,
+        "decoy_claims": [
+          {
+            "dataset": "rotated_plus20",
+            "word": "CORNEK",
+            "classification": "found_with_doubt",
+            "doubt": true,
+            "substitutions": "(9,4):R>K@rank2,conf=0.571,score=0.506"
+          }
+        ]
+      }
+    },
+    "absent_target": {
+      "word": "ROBOT",
+      "checks": 20,
+      "exact_claims": 0,
+      "tolerant_claims": 0,
+      "doubt_claims": 0
+    },
+    "decoys": {
+      "word_count": 10,
+      "checks": 210,
+      "rejected": 198,
+      "exact_claims": 3,
+      "found_with_doubt_claims": 9,
+      "frequent_claims": [
+        [
+          "VISIOM",
+          4
+        ],
+        [
+          "CORNEK",
+          2
+        ],
+        [
+          "EDGF",
+          2
+        ],
+        [
+          "MATRJK",
+          2
+        ],
+        [
+          "PIXFL",
+          2
+        ]
+      ]
+    }
+  },
+  "tolerance_sweep": {
+    "default_low_confidence": 0.64,
+    "default_row": {
+      "low_confidence_threshold": 0.64,
+      "l11_present_words_total": 64,
+      "l11_present_exact_found": 28,
+      "l11_present_doubt_found": 26,
+      "l11_present_missing": 10,
+      "l11_doubtful_words": 26,
+      "l11_substitution_count": 32,
+      "l11_absent_target_found": 0,
+      "l11_decoy_exact_claims": 3,
+      "l11_decoy_doubt_claims": 8,
+      "clean_snapshot_decoy_exact_claims": 0,
+      "clean_snapshot_decoy_doubt_claims": 1
+    },
+    "rows": [
+      {
+        "low_confidence_threshold": 0.58,
+        "l11_present_words_total": 64,
+        "l11_present_exact_found": 28,
+        "l11_present_doubt_found": 20,
+        "l11_present_missing": 16,
+        "l11_doubtful_words": 20,
+        "l11_substitution_count": 22,
+        "l11_absent_target_found": 0,
+        "l11_decoy_exact_claims": 3,
+        "l11_decoy_doubt_claims": 3,
+        "clean_snapshot_decoy_exact_claims": 0,
+        "clean_snapshot_decoy_doubt_claims": 1
+      },
+      {
+        "low_confidence_threshold": 0.6,
+        "l11_present_words_total": 64,
+        "l11_present_exact_found": 28,
+        "l11_present_doubt_found": 23,
+        "l11_present_missing": 13,
+        "l11_doubtful_words": 23,
+        "l11_substitution_count": 27,
+        "l11_absent_target_found": 0,
+        "l11_decoy_exact_claims": 3,
+        "l11_decoy_doubt_claims": 3,
+        "clean_snapshot_decoy_exact_claims": 0,
+        "clean_snapshot_decoy_doubt_claims": 1
+      },
+      {
+        "low_confidence_threshold": 0.62,
+        "l11_present_words_total": 64,
+        "l11_present_exact_found": 28,
+        "l11_present_doubt_found": 24,
+        "l11_present_missing": 12,
+        "l11_doubtful_words": 24,
+        "l11_substitution_count": 29,
+        "l11_absent_target_found": 0,
+        "l11_decoy_exact_claims": 3,
+        "l11_decoy_doubt_claims": 4,
+        "clean_snapshot_decoy_exact_claims": 0,
+        "clean_snapshot_decoy_doubt_claims": 1
+      },
+      {
+        "low_confidence_threshold": 0.64,
+        "l11_present_words_total": 64,
+        "l11_present_exact_found": 28,
+        "l11_present_doubt_found": 26,
+        "l11_present_missing": 10,
+        "l11_doubtful_words": 26,
+        "l11_substitution_count": 32,
+        "l11_absent_target_found": 0,
+        "l11_decoy_exact_claims": 3,
+        "l11_decoy_doubt_claims": 8,
+        "clean_snapshot_decoy_exact_claims": 0,
+        "clean_snapshot_decoy_doubt_claims": 1
+      },
+      {
+        "low_confidence_threshold": 0.66,
+        "l11_present_words_total": 64,
+        "l11_present_exact_found": 28,
+        "l11_present_doubt_found": 26,
+        "l11_present_missing": 10,
+        "l11_doubtful_words": 26,
+        "l11_substitution_count": 32,
+        "l11_absent_target_found": 0,
+        "l11_decoy_exact_claims": 3,
+        "l11_decoy_doubt_claims": 9,
+        "clean_snapshot_decoy_exact_claims": 0,
+        "clean_snapshot_decoy_doubt_claims": 1
+      },
+      {
+        "low_confidence_threshold": 0.68,
+        "l11_present_words_total": 64,
+        "l11_present_exact_found": 28,
+        "l11_present_doubt_found": 26,
+        "l11_present_missing": 10,
+        "l11_doubtful_words": 26,
+        "l11_substitution_count": 32,
+        "l11_absent_target_found": 0,
+        "l11_decoy_exact_claims": 3,
+        "l11_decoy_doubt_claims": 10,
+        "clean_snapshot_decoy_exact_claims": 0,
+        "clean_snapshot_decoy_doubt_claims": 1
+      },
+      {
+        "low_confidence_threshold": 0.7,
+        "l11_present_words_total": 64,
+        "l11_present_exact_found": 28,
+        "l11_present_doubt_found": 26,
+        "l11_present_missing": 10,
+        "l11_doubtful_words": 26,
+        "l11_substitution_count": 32,
+        "l11_absent_target_found": 0,
+        "l11_decoy_exact_claims": 3,
+        "l11_decoy_doubt_claims": 10,
+        "clean_snapshot_decoy_exact_claims": 0,
+        "clean_snapshot_decoy_doubt_claims": 6
+      },
+      {
+        "low_confidence_threshold": 0.72,
+        "l11_present_words_total": 64,
+        "l11_present_exact_found": 28,
+        "l11_present_doubt_found": 26,
+        "l11_present_missing": 10,
+        "l11_doubtful_words": 26,
+        "l11_substitution_count": 32,
+        "l11_absent_target_found": 0,
+        "l11_decoy_exact_claims": 3,
+        "l11_decoy_doubt_claims": 10,
+        "clean_snapshot_decoy_exact_claims": 0,
+        "clean_snapshot_decoy_doubt_claims": 10
+      },
+      {
+        "low_confidence_threshold": 0.74,
+        "l11_present_words_total": 64,
+        "l11_present_exact_found": 28,
+        "l11_present_doubt_found": 26,
+        "l11_present_missing": 10,
+        "l11_doubtful_words": 26,
+        "l11_substitution_count": 32,
+        "l11_absent_target_found": 0,
+        "l11_decoy_exact_claims": 3,
+        "l11_decoy_doubt_claims": 10,
+        "clean_snapshot_decoy_exact_claims": 0,
+        "clean_snapshot_decoy_doubt_claims": 12
+      }
+    ]
+  },
+  "performance": {
+    "reader_micro": {
+      "read_all_orientations_ms": {
+        "median": 13.652170000113983,
+        "p95": 16.842893349894435
+      },
+      "read_single_orientation_ms": {
+        "median": 9.778317999916908,
+        "p95": 10.677958249834774
+      }
+    },
+    "search_micro": {
+      "search_with_orientation_ms": {
+        "median": 1.6265270000985765,
+        "p95": 1.672152099718005
+      }
+    },
+    "median_fps": 18.160813360948183,
+    "measured_fps_mean": 17.776012627625196,
+    "frame_ms_median": 55.06361349966937,
+    "frame_ms_p95": 57.4373063999019,
+    "processing_ms_median": 37.29731200041897,
+    "processing_ms_p95": 39.17228355023781,
+    "fps_median": 18.160813360948183,
+    "fps_p95": 18.51168991142359,
+    "stages_ms_median": {
+      "read": 17.693386000019018,
+      "preprocess": 8.502112500082148,
+      "detect": 11.977822999824639,
+      "letters": 13.847898499989242,
+      "search": 1.7532509996271983,
+      "hud": 1.0608329998831323
+    },
+    "stages_ms_p95": {
+      "read": 18.483414400179754,
+      "preprocess": 8.831536350317037,
+      "detect": 12.525917200150616,
+      "letters": 14.559497949971956,
+      "search": 3.991455700224833,
+      "hud": 1.3286055000207853
+    },
+    "grid_found_frames": 100,
+    "search_frames": 100,
+    "words_found_total": 720,
+    "target": {
+      "min_median_fps": 15.0,
+      "median_fps": 18.160813360948183,
+      "meets_median_fps_target": true,
+      "median_processing_ms": 37.29731200041897,
+      "median_frame_ms": 55.06361349966937
+    },
+    "source": {
+      "name": "/home/mrmohammad/Work/U/CV/Project_AR/data/snapshots/live",
+      "kind": "image_folder",
+      "is_live": false
+    },
+    "source_kind": "synthetic_scene",
+    "source_kind_counts": {
+      "synthetic_scene": 10
+    },
+    "notes": "Headless 1280x720 loop on the snapshot image folder (currently synthetic fallback scenes); read stage loads PNG from disk (page cache warm), display disabled. Headless loop FPS is not camera-capped."
+  },
+  "conclusions": [
+    "Clean reader: best mode 'template' reads 388/388 cells (100.00%) with top-3 recall 100.00% across example_1 (10x10), example_2 (12x12, manual GT) and synthetic 12x12.",
+    "Set A degraded reader (42 synthetic variants, 4200 cells): best mode 'combined' 2588/4200 (61.62%); L=11 subset (800 cells) best 'aspect' 629/800 (78.62%).",
+    "8-font micro sheet (208 cells): best mode 'aspect' 157/208 (75.48%); in-library faces work well, out-of-library script faces are not supported.",
+    "Most confused pairs on Set A L11 (combined/template counts): S->W combined=21/template=22, C->Q combined=18/template=25, U->M combined=17/template=14, H->N combined=12/template=13, D->O combined=12/template=8.",
+    "Second features measured for top pairs (mean template holes and aspect ratio difference): S/W holes 0.0 vs 0.0, aspect diff 0.33, C/Q holes 0.0 vs 1.4, aspect diff 0.07, U/M holes 0.0 vs 0.0, aspect diff 0.10.",
+    "Analyzed 12 wrong-cell specimens in contact_t3_errors.png with ground truth, top-3 candidates, scores, extracted aspect/hole features and per-mode predictions.",
+    "Orientation: word-count selection picked the correct rotation in 8/8 rotated trials (confidence-only would pick 8/8); all reversed/rotated sheets decode with 0 mismatches once upright.",
+    "Search engine checks: 23/23 passed (8 directions, repeated list words, intersections, palindromes, 1-2 supported substitutions, strict negative gates, orientation rule).",
+    "reference: exact search 25/25 present words; tolerant search 25/25 (exact 25, doubt 0); absent target ROBOT found 0/2",
+    "snapshot: exact search 72/80 present words; tolerant search 72/80 (exact 72, doubt 0); absent target ROBOT found 0/10",
+    "set_a_degraded: exact search 172/336 present words; tolerant search 198/336 (exact 172, doubt 26); absent target ROBOT found 0/42",
+    "Absent target ROBOT: 20 checks, 0 tolerant/exact claims. Near-miss decoy strings: clean references/snapshots 1/130 found-with-doubt and 0 exact claims; Set A L11 degraded variants 8/80 found-with-doubt and 3 exact reader-misread claims (tolerant claims are always flagged doubt=True with substitutions; exact claims can still arise from reader misreads independent of tolerant search).",
+    "Tolerance sweep: default low-confidence threshold 0.64 recovers 26/64 L11 present words with doubt and 28 exact; clean decoy doubt claims 1, L11 decoy doubt claims 8. Thresholds below 0.64 lose L11 recovery; higher thresholds do not improve L11 recovery in this sweep but increase decoy doubt claims.",
+    "Performance (headless 1280x720, synthetic snapshot folder, no display): read_all_orientations median 13.65 ms; search_with_orientation median 1.63 ms; full loop median processing 37.30 ms, median frame 55.06 ms, median FPS 18.16 (target >= 15 fps met=True). Stage medians: read:17.7ms, preprocess:8.5ms, detect:12.0ms, letters:13.8ms, search:1.8ms, hud:1.1ms.",
+    "Honest caveats: all evaluation still uses synthetic degradations, provided reference sheets, and synthetic_scene snapshots (source_kind='synthetic_scene'); no real camera snapshots exist yet. example_2 uses a manual transcription. Tolerant search reduces missed low-confidence words but can claim near-miss strings with doubt on heavily degraded grids; every such result is flagged doubt=True and lists substitutions. Out-of-library script fonts are unsupported. T4 overlay / T5 end-to-end real-camera validation remain to be done."
+  ]
+}

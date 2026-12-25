@@ -1,0 +1,13 @@
+dataset,file,source_kind,rows,cols,mode,cells,correct,errors,accuracy,top3_correct,top3_accuracy,mean_confidence,wrong_mean_confidence,notes
+example_1,Examples/example_1.png,provided_reference_sheet,10,10,template,100,100,0,1.0,100,1.0,0.7662,,Provided 10x10 reference sheet; manual transcription GT.
+example_1,Examples/example_1.png,provided_reference_sheet,10,10,aspect,100,100,0,1.0,100,1.0,0.76,,Provided 10x10 reference sheet; manual transcription GT.
+example_1,Examples/example_1.png,provided_reference_sheet,10,10,holes,100,100,0,1.0,100,1.0,0.7662,,Provided 10x10 reference sheet; manual transcription GT.
+example_1,Examples/example_1.png,provided_reference_sheet,10,10,combined,100,100,0,1.0,100,1.0,0.76,,Provided 10x10 reference sheet; manual transcription GT.
+example_2,Examples/example_2.jpg,provided_perspective_photo,12,12,template,144,144,0,1.0,144,1.0,0.6727,,Manual 12x12 transcription for evaluation from the provided perspective photo; no annotation file exists.
+example_2,Examples/example_2.jpg,provided_perspective_photo,12,12,aspect,144,144,0,1.0,144,1.0,0.666,,Manual 12x12 transcription for evaluation from the provided perspective photo; no annotation file exists.
+example_2,Examples/example_2.jpg,provided_perspective_photo,12,12,holes,144,144,0,1.0,144,1.0,0.672,,Manual 12x12 transcription for evaluation from the provided perspective photo; no annotation file exists.
+example_2,Examples/example_2.jpg,provided_perspective_photo,12,12,combined,144,144,0,1.0,144,1.0,0.6656,,Manual 12x12 transcription for evaluation from the provided perspective photo; no annotation file exists.
+synth_12x12,data/testdata/rectified/sheet12_clean.png,synthetic_rendered_sheet,12,12,template,144,144,0,1.0,144,1.0,0.9196,,Generated 12x12 sheet with 9 placed words (incl. ROBOT).
+synth_12x12,data/testdata/rectified/sheet12_clean.png,synthetic_rendered_sheet,12,12,aspect,144,144,0,1.0,144,1.0,0.9175,,Generated 12x12 sheet with 9 placed words (incl. ROBOT).
+synth_12x12,data/testdata/rectified/sheet12_clean.png,synthetic_rendered_sheet,12,12,holes,144,144,0,1.0,144,1.0,0.9196,,Generated 12x12 sheet with 9 placed words (incl. ROBOT).
+synth_12x12,data/testdata/rectified/sheet12_clean.png,synthetic_rendered_sheet,12,12,combined,144,144,0,1.0,144,1.0,0.9175,,Generated 12x12 sheet with 9 placed words (incl. ROBOT).

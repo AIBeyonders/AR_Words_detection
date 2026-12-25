@@ -1,0 +1,940 @@
+{
+  "version": 1,
+  "updated_at": "2026-12-24T18:54:56+03:00",
+  "snapshots": [
+    {
+      "file": "snap_01_frontal_even_near.png",
+      "saved_at": "2026-12-24T18:54:56+03:00",
+      "frame_index": 0,
+      "source": "synthetic_scene:Examples/example_1.png",
+      "source_kind": "synthetic_scene",
+      "is_live": false,
+      "mirror": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "condition": "frontal_even_near",
+      "notes": "SYNTHETIC FALLBACK (no camera): frontal, even lighting, near (baseline). Replace/supplement with real camera snapshots before evaluation.",
+      "rotation_deg": 0.0,
+      "perspective_tilt_deg": null,
+      "distance": "near",
+      "lighting": "even",
+      "sheet_id": "example_1_10x10",
+      "page_source": "Examples/example_1.png",
+      "degradations": {
+        "noise_sigma": 3.0
+      },
+      "config": {
+        "filter_name": "median",
+        "ksize": 5,
+        "bilateral_d": 5,
+        "bilateral_sigma_color": 50.0,
+        "bilateral_sigma_space": 50.0,
+        "threshold_mode": "adaptive",
+        "block_size": 51,
+        "adaptive_c": 10.0,
+        "clahe": false
+      },
+      "scene": {
+        "page_quad": [
+          [
+            396.1,
+            15.0
+          ],
+          [
+            883.51,
+            15.0
+          ],
+          [
+            883.51,
+            704.61
+          ],
+          [
+            396.1,
+            704.61
+          ]
+        ],
+        "homography_page_to_scene": [
+          [
+            0.39338655,
+            0.0,
+            396.10034208
+          ],
+          [
+            -0.0,
+            0.39338655,
+            15.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "homography_scene_to_canonical": [
+          [
+            1.62766451,
+            0.0,
+            -401.70528672
+          ],
+          [
+            0.0,
+            1.62766451,
+            -157.44698272
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "canonical_size": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "file": "snap_02_frontal_even_far.png",
+      "saved_at": "2026-12-24T18:54:56+03:00",
+      "frame_index": 1,
+      "source": "synthetic_scene:Examples/example_1.png",
+      "source_kind": "synthetic_scene",
+      "is_live": false,
+      "mirror": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "condition": "frontal_even_far",
+      "notes": "SYNTHETIC FALLBACK (no camera): frontal, even lighting, far (small letters). Replace/supplement with real camera snapshots before evaluation.",
+      "rotation_deg": 0.0,
+      "perspective_tilt_deg": null,
+      "distance": "far",
+      "lighting": "even",
+      "sheet_id": "example_1_10x10",
+      "page_source": "Examples/example_1.png",
+      "degradations": {
+        "noise_sigma": 3.0
+      },
+      "config": {
+        "filter_name": "median",
+        "ksize": 5,
+        "bilateral_d": 5,
+        "bilateral_sigma_color": 50.0,
+        "bilateral_sigma_space": 50.0,
+        "threshold_mode": "adaptive",
+        "block_size": 51,
+        "adaptive_c": 10.0,
+        "clahe": false
+      },
+      "scene": {
+        "page_quad": [
+          [
+            523.35,
+            195.0
+          ],
+          [
+            756.46,
+            195.0
+          ],
+          [
+            756.46,
+            524.81
+          ],
+          [
+            523.35,
+            524.81
+          ]
+        ],
+        "homography_page_to_scene": [
+          [
+            0.18814139,
+            0.0,
+            523.35233751
+          ],
+          [
+            -0.0,
+            0.18814139,
+            195.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "homography_scene_to_canonical": [
+          [
+            3.40329852,
+            0.0,
+            -1538.11105404
+          ],
+          [
+            0.0,
+            3.40329852,
+            -796.67522684
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "canonical_size": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "file": "snap_03_rotated_plus20.png",
+      "saved_at": "2026-12-24T18:54:56+03:00",
+      "frame_index": 2,
+      "source": "synthetic_scene:Examples/example_1.png",
+      "source_kind": "synthetic_scene",
+      "is_live": false,
+      "mirror": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "condition": "rotated_plus20",
+      "notes": "SYNTHETIC FALLBACK (no camera): rotated +20 deg (counter-clockwise), even lighting. Replace/supplement with real camera snapshots before evaluation.",
+      "rotation_deg": 20.0,
+      "perspective_tilt_deg": null,
+      "distance": "medium",
+      "lighting": "even",
+      "sheet_id": "example_1_10x10",
+      "page_source": "Examples/example_1.png",
+      "degradations": {
+        "noise_sigma": 3.0
+      },
+      "config": {
+        "filter_name": "median",
+        "ksize": 5,
+        "bilateral_d": 5,
+        "bilateral_sigma_color": 50.0,
+        "bilateral_sigma_space": 50.0,
+        "threshold_mode": "adaptive",
+        "block_size": 51,
+        "adaptive_c": 10.0,
+        "clahe": false
+      },
+      "scene": {
+        "page_quad": [
+          [
+            358.22,
+            164.59
+          ],
+          [
+            729.94,
+            29.29
+          ],
+          [
+            921.37,
+            555.22
+          ],
+          [
+            549.65,
+            690.52
+          ]
+        ],
+        "homography_page_to_scene": [
+          [
+            0.30001589,
+            0.10919685,
+            358.22450928
+          ],
+          [
+            -0.10919685,
+            0.30001589,
+            164.58811508
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "homography_scene_to_canonical": [
+          [
+            1.88456783,
+            -0.6859266,
+            -319.18983955
+          ],
+          [
+            0.6859266,
+            1.88456783,
+            -688.92520107
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "canonical_size": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "file": "snap_04_rotated_minus30.png",
+      "saved_at": "2026-12-24T18:54:56+03:00",
+      "frame_index": 3,
+      "source": "synthetic_scene:Examples/example_1.png",
+      "source_kind": "synthetic_scene",
+      "is_live": false,
+      "mirror": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "condition": "rotated_minus30",
+      "notes": "SYNTHETIC FALLBACK (no camera): rotated -30 deg (clockwise), even lighting. Replace/supplement with real camera snapshots before evaluation.",
+      "rotation_deg": -30.0,
+      "perspective_tilt_deg": null,
+      "distance": "medium",
+      "lighting": "even",
+      "sheet_id": "example_1_10x10",
+      "page_source": "Examples/example_1.png",
+      "degradations": {
+        "noise_sigma": 3.0
+      },
+      "config": {
+        "filter_name": "median",
+        "ksize": 5,
+        "bilateral_d": 5,
+        "bilateral_sigma_color": 50.0,
+        "bilateral_sigma_space": 50.0,
+        "threshold_mode": "adaptive",
+        "block_size": 51,
+        "adaptive_c": 10.0,
+        "clahe": false
+      },
+      "scene": {
+        "page_quad": [
+          [
+            609.69,
+            30.73
+          ],
+          [
+            940.04,
+            221.46
+          ],
+          [
+            670.19,
+            688.85
+          ],
+          [
+            339.85,
+            498.12
+          ]
+        ],
+        "homography_page_to_scene": [
+          [
+            0.26662128,
+            -0.15393387,
+            609.6948089
+          ],
+          [
+            0.15393387,
+            0.26662128,
+            30.7341444
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "homography_scene_to_canonical": [
+          [
+            1.80115404,
+            1.03989677,
+            -887.10142384
+          ],
+          [
+            -1.03989677,
+            1.80115404,
+            445.63071937
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "canonical_size": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "file": "snap_05_rotated_90.png",
+      "saved_at": "2026-12-24T18:54:56+03:00",
+      "frame_index": 4,
+      "source": "synthetic_scene:Examples/example_1.png",
+      "source_kind": "synthetic_scene",
+      "is_live": false,
+      "mirror": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "condition": "rotated_90",
+      "notes": "SYNTHETIC FALLBACK (no camera): rotated 90 deg, even lighting. Replace/supplement with real camera snapshots before evaluation.",
+      "rotation_deg": 90.0,
+      "perspective_tilt_deg": null,
+      "distance": "medium",
+      "lighting": "even",
+      "sheet_id": "example_1_10x10",
+      "page_source": "Examples/example_1.png",
+      "degradations": {
+        "noise_sigma": 3.0
+      },
+      "config": {
+        "filter_name": "median",
+        "ksize": 5,
+        "bilateral_d": 5,
+        "bilateral_sigma_color": 50.0,
+        "bilateral_sigma_space": 50.0,
+        "threshold_mode": "adaptive",
+        "block_size": 51,
+        "adaptive_c": 10.0,
+        "clahe": false
+      },
+      "scene": {
+        "page_quad": [
+          [
+            370.0,
+            550.88
+          ],
+          [
+            370.0,
+            169.43
+          ],
+          [
+            909.69,
+            169.43
+          ],
+          [
+            909.69,
+            550.88
+          ]
+        ],
+        "homography_page_to_scene": [
+          [
+            0.0,
+            0.30786773,
+            370.0
+          ],
+          [
+            -0.30786773,
+            0.0,
+            550.87799316
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "homography_scene_to_canonical": [
+          [
+            0.0,
+            -2.07979354,
+            1388.72567483
+          ],
+          [
+            2.07979354,
+            0.0,
+            -902.55562531
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "canonical_size": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "file": "snap_06_perspective_tilt_35.png",
+      "saved_at": "2026-12-24T18:54:56+03:00",
+      "frame_index": 5,
+      "source": "synthetic_scene:Examples/example_1.png",
+      "source_kind": "synthetic_scene",
+      "is_live": false,
+      "mirror": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "condition": "perspective_tilt_35",
+      "notes": "SYNTHETIC FALLBACK (no camera): perspective tilt ~35 deg (trapezoidal page). Replace/supplement with real camera snapshots before evaluation.",
+      "rotation_deg": 0.0,
+      "perspective_tilt_deg": 35.0,
+      "distance": "medium",
+      "lighting": "even",
+      "sheet_id": "example_1_10x10",
+      "page_source": "Examples/example_1.png",
+      "degradations": {
+        "noise_sigma": 4.0
+      },
+      "config": {
+        "filter_name": "median",
+        "ksize": 5,
+        "bilateral_d": 5,
+        "bilateral_sigma_color": 50.0,
+        "bilateral_sigma_space": 50.0,
+        "threshold_mode": "adaptive",
+        "block_size": 51,
+        "adaptive_c": 10.0,
+        "clahe": false
+      },
+      "scene": {
+        "page_quad": [
+          [
+            496.4,
+            90.0
+          ],
+          [
+            843.6,
+            90.0
+          ],
+          [
+            920.0,
+            660.0
+          ],
+          [
+            360.0,
+            660.0
+          ]
+        ],
+        "homography_page_to_scene": [
+          [
+            0.28022597,
+            -0.15584712,
+            496.3999939
+          ],
+          [
+            0.0,
+            0.18208784,
+            90.0
+          ],
+          [
+            0.0,
+            -0.00021677,
+            1.0
+          ]
+        ],
+        "homography_scene_to_canonical": [
+          [
+            2.52976208,
+            0.89466905,
+            -1067.24378026
+          ],
+          [
+            0.0,
+            3.35807053,
+            -449.51179518
+          ],
+          [
+            -0.0,
+            0.00119048,
+            1.0
+          ]
+        ],
+        "canonical_size": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "file": "snap_07_dim_lighting.png",
+      "saved_at": "2026-12-24T18:54:56+03:00",
+      "frame_index": 6,
+      "source": "synthetic_scene:Examples/example_1.png",
+      "source_kind": "synthetic_scene",
+      "is_live": false,
+      "mirror": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "condition": "dim_lighting",
+      "notes": "SYNTHETIC FALLBACK (no camera): dim lighting. Replace/supplement with real camera snapshots before evaluation.",
+      "rotation_deg": 0.0,
+      "perspective_tilt_deg": null,
+      "distance": "near",
+      "lighting": "dim",
+      "sheet_id": "example_1_10x10",
+      "page_source": "Examples/example_1.png",
+      "degradations": {
+        "noise_sigma": 6.0
+      },
+      "config": {
+        "filter_name": "median",
+        "ksize": 5,
+        "bilateral_d": 5,
+        "bilateral_sigma_color": 50.0,
+        "bilateral_sigma_space": 50.0,
+        "threshold_mode": "adaptive",
+        "block_size": 51,
+        "adaptive_c": 10.0,
+        "clahe": false
+      },
+      "scene": {
+        "page_quad": [
+          [
+            427.91,
+            60.0
+          ],
+          [
+            851.74,
+            60.0
+          ],
+          [
+            851.74,
+            659.66
+          ],
+          [
+            427.91,
+            659.66
+          ]
+        ],
+        "homography_page_to_scene": [
+          [
+            0.34207526,
+            0.0,
+            427.91334094
+          ],
+          [
+            -0.0,
+            0.34207526,
+            60.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "homography_scene_to_canonical": [
+          [
+            1.87181419,
+            0.0,
+            -557.96107972
+          ],
+          [
+            0.0,
+            1.87181419,
+            -245.34086629
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "canonical_size": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "file": "snap_08_side_light_half_shadow.png",
+      "saved_at": "2026-12-24T18:54:56+03:00",
+      "frame_index": 7,
+      "source": "synthetic_scene:Examples/example_1.png",
+      "source_kind": "synthetic_scene",
+      "is_live": false,
+      "mirror": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "condition": "side_light_half_shadow",
+      "notes": "SYNTHETIC FALLBACK (no camera): side light with half-page shadow. Replace/supplement with real camera snapshots before evaluation.",
+      "rotation_deg": 0.0,
+      "perspective_tilt_deg": null,
+      "distance": "near",
+      "lighting": "side_light_shadow",
+      "sheet_id": "example_1_10x10",
+      "page_source": "Examples/example_1.png",
+      "degradations": {
+        "noise_sigma": 5.0
+      },
+      "config": {
+        "filter_name": "median",
+        "ksize": 5,
+        "bilateral_d": 5,
+        "bilateral_sigma_color": 50.0,
+        "bilateral_sigma_space": 50.0,
+        "threshold_mode": "adaptive",
+        "block_size": 51,
+        "adaptive_c": 10.0,
+        "clahe": false
+      },
+      "scene": {
+        "page_quad": [
+          [
+            427.91,
+            60.0
+          ],
+          [
+            851.74,
+            60.0
+          ],
+          [
+            851.74,
+            659.66
+          ],
+          [
+            427.91,
+            659.66
+          ]
+        ],
+        "homography_page_to_scene": [
+          [
+            0.34207526,
+            0.0,
+            427.91334094
+          ],
+          [
+            -0.0,
+            0.34207526,
+            60.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "homography_scene_to_canonical": [
+          [
+            1.87181419,
+            0.0,
+            -557.96107972
+          ],
+          [
+            0.0,
+            1.87181419,
+            -245.34086629
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "canonical_size": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "file": "snap_09_mixed_warm_lighting.png",
+      "saved_at": "2026-12-24T18:54:56+03:00",
+      "frame_index": 8,
+      "source": "synthetic_scene:Examples/example_1.png",
+      "source_kind": "synthetic_scene",
+      "is_live": false,
+      "mirror": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "condition": "mixed_warm_lighting",
+      "notes": "SYNTHETIC FALLBACK (no camera): mixed/warm lighting with gradient. Replace/supplement with real camera snapshots before evaluation.",
+      "rotation_deg": -8.0,
+      "perspective_tilt_deg": null,
+      "distance": "near",
+      "lighting": "mixed_warm",
+      "sheet_id": "example_1_10x10",
+      "page_source": "Examples/example_1.png",
+      "degradations": {
+        "noise_sigma": 6.0
+      },
+      "config": {
+        "filter_name": "median",
+        "ksize": 5,
+        "bilateral_d": 5,
+        "bilateral_sigma_color": 50.0,
+        "bilateral_sigma_space": 50.0,
+        "threshold_mode": "adaptive",
+        "block_size": 51,
+        "adaptive_c": 10.0,
+        "clahe": false
+      },
+      "scene": {
+        "page_quad": [
+          [
+            471.73,
+            33.4
+          ],
+          [
+            891.44,
+            92.39
+          ],
+          [
+            807.98,
+            686.21
+          ],
+          [
+            388.27,
+            627.22
+          ]
+        ],
+        "homography_page_to_scene": [
+          [
+            0.3387462,
+            -0.04760767,
+            471.72928401
+          ],
+          [
+            0.04760767,
+            0.3387462,
+            33.40282136
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "homography_scene_to_canonical": [
+          [
+            1.85359782,
+            0.26050618,
+            -640.08483139
+          ],
+          [
+            -0.26050618,
+            1.85359782,
+            -72.05901588
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "canonical_size": [
+          1280,
+          720
+        ]
+      }
+    },
+    {
+      "file": "snap_10_motion_blur.png",
+      "saved_at": "2026-12-24T18:54:56+03:00",
+      "frame_index": 9,
+      "source": "synthetic_scene:Examples/example_1.png",
+      "source_kind": "synthetic_scene",
+      "is_live": false,
+      "mirror": false,
+      "resolution": [
+        1280,
+        720
+      ],
+      "condition": "motion_blur",
+      "notes": "SYNTHETIC FALLBACK (no camera): hand motion blur during capture. Replace/supplement with real camera snapshots before evaluation.",
+      "rotation_deg": 10.0,
+      "perspective_tilt_deg": null,
+      "distance": "near",
+      "lighting": "even",
+      "sheet_id": "example_1_10x10",
+      "page_source": "Examples/example_1.png",
+      "degradations": {
+        "noise_sigma": 5.0,
+        "motion_blur": {
+          "length_px": 19,
+          "angle_deg": 25.0
+        }
+      },
+      "config": {
+        "filter_name": "median",
+        "ksize": 5,
+        "bilateral_d": 5,
+        "bilateral_sigma_color": 50.0,
+        "bilateral_sigma_space": 50.0,
+        "threshold_mode": "adaptive",
+        "block_size": 51,
+        "adaptive_c": 10.0,
+        "clahe": false
+      },
+      "scene": {
+        "page_quad": [
+          [
+            370.34,
+            92.77
+          ],
+          [
+            801.65,
+            16.71
+          ],
+          [
+            909.25,
+            626.95
+          ],
+          [
+            477.94,
+            703.0
+          ]
+        ],
+        "homography_page_to_scene": [
+          [
+            0.34810764,
+            0.06138077,
+            370.34232589
+          ],
+          [
+            -0.06138077,
+            0.34810764,
+            92.76567382
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "homography_scene_to_canonical": [
+          [
+            1.78391335,
+            -0.31455205,
+            -388.46580163
+          ],
+          [
+            0.31455205,
+            1.78391335,
+            -415.00987789
+          ],
+          [
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "canonical_size": [
+          1280,
+          720
+        ]
+      }
+    }
+  ]
+}

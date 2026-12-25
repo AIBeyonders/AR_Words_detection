@@ -1,0 +1,3 @@
+name,file,expected_rows,expected_cols,found,detected_rows,detected_cols,size_correct,score,corners_refined,candidates_considered,detect_ms,reason,notes
+example_1,Examples/example_1.png,10,10,True,10,10,True,0.8624,True,2,8.6894,ok,"Provided full-page reference sheet (fronto-parallel, 10x10); no GT corners file."
+example_2,Examples/example_2.jpg,12,12,True,12,12,True,0.9372,True,4,9.153,ok,"Provided perspective photo (visually 12x12); qualitative only, no ground-truth corners."

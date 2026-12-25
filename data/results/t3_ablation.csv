@@ -1,0 +1,17 @@
+slice,mode,sources,cells,correct,errors,accuracy,top3_correct,top3_accuracy,mean_confidence
+clean_388,template,example_1+example_2+synth_12x12,388,388,0,1.0,388,1.0,0.7884
+clean_388,aspect,example_1+example_2+synth_12x12,388,388,0,1.0,388,1.0,0.7836
+clean_388,holes,example_1+example_2+synth_12x12,388,388,0,1.0,388,1.0,0.7882
+clean_388,combined,example_1+example_2+synth_12x12,388,388,0,1.0,388,1.0,0.7834
+set_a_all_4200,template,42 synthetic degraded variants,4200,2580,1620,0.6143,2938,0.6995,0.6148
+set_a_all_4200,aspect,42 synthetic degraded variants,4200,2587,1613,0.616,2939,0.6998,0.608
+set_a_all_4200,holes,42 synthetic degraded variants,4200,2572,1628,0.6124,2947,0.7017,0.6123
+set_a_all_4200,combined,42 synthetic degraded variants,4200,2588,1612,0.6162,2957,0.704,0.6055
+set_a_L11_800,template,8 motion-blur L=11 variants (clean + sigma10 noise),800,628,172,0.785,769,0.9613,0.6069
+set_a_L11_800,aspect,8 motion-blur L=11 variants (clean + sigma10 noise),800,629,171,0.7863,771,0.9637,0.6014
+set_a_L11_800,holes,8 motion-blur L=11 variants (clean + sigma10 noise),800,609,191,0.7612,775,0.9688,0.6012
+set_a_L11_800,combined,8 motion-blur L=11 variants (clean + sigma10 noise),800,619,181,0.7738,779,0.9738,0.5955
+micro_8fonts_208,template,8 font faces (5 library + complex_small + 2 script),208,156,52,0.75,173,0.8317,0.6936
+micro_8fonts_208,aspect,8 font faces (5 library + complex_small + 2 script),208,157,51,0.7548,174,0.8365,0.6897
+micro_8fonts_208,holes,8 font faces (5 library + complex_small + 2 script),208,154,54,0.7404,170,0.8173,0.688
+micro_8fonts_208,combined,8 font faces (5 library + complex_small + 2 script),208,155,53,0.7452,171,0.8221,0.684
