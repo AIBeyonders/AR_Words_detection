@@ -19,8 +19,11 @@ from ar_wordsearch.tracking import (
     TrackingController,
     TrackingInfo,
     draw_tracking_overlay,
+    focus_probe_cell_px,
     focus_score,
+    grid_focus_score,
     is_blurry,
+    native_cell_px,
 )
 
 
@@ -131,6 +134,65 @@ def test_focus_score_rejects_motion_blur_and_tolerates_dim_lighting():
     assert is_blurry(blurred_h, threshold=1.25) is True
     assert is_blurry(blurred_v, threshold=1.25) is True
     assert focus_score(np.full((120, 120), 128, dtype=np.uint8)) == 0.0
+
+
+def test_native_cell_px_and_focus_probe_clamping():
+    quad = np.array(
+        [[10.0, 20.0], [370.0, 20.0], [370.0, 200.0], [10.0, 200.0]],
+        dtype=np.float64,
+    )
+    assert native_cell_px(quad, rows=6, cols=12) == pytest.approx(30.0)
+    assert focus_probe_cell_px(quad, rows=6, cols=12) == 30
+
+    # Clamped to the readable cell floor and the reader cell cap.
+    tiny = np.array(
+        [[0.0, 0.0], [48.0, 0.0], [48.0, 24.0], [0.0, 24.0]],
+        dtype=np.float64,
+    )
+    assert native_cell_px(tiny, rows=6, cols=12) == pytest.approx(4.0)
+    assert focus_probe_cell_px(tiny, rows=6, cols=12) == 16
+    huge = quad * 10.0
+    assert focus_probe_cell_px(huge, rows=6, cols=12) == 64
+    assert focus_probe_cell_px(huge, rows=6, cols=12, max_cell_px=32) == 32
+
+    degenerate = np.zeros((4, 2), dtype=np.float64)
+    assert native_cell_px(degenerate, rows=6, cols=12) == 0.0
+    assert focus_probe_cell_px(degenerate, rows=6, cols=12) == 64
+    with pytest.raises(ValueError):
+        native_cell_px(quad, rows=0, cols=12)
+
+
+def test_native_focus_probe_accepts_far_sharp_sheet_and_rejects_blur():
+    # A sheet photographed at a far native cell (~28 px) is upsampled onto the
+    # 64 px reader canvas, which softens its strokes and falsely trips a 64 px
+    # focus gate; the native-scale probe must accept it.
+    frame, quad = _make_grid_bgr(rows=4, cols=6, cell=28)
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    old_warp = grid_from_corners(gray, quad, rows=4, cols=6, cell_px=64)
+    assert old_warp.found and old_warp.warped is not None
+    assert focus_score(old_warp.warped) < 1.25
+    native_score = grid_focus_score(gray, quad, rows=4, cols=6)
+    assert native_score >= 1.25
+
+    probe = focus_probe_cell_px(quad, rows=4, cols=6)
+    cached = grid_from_corners(gray, quad, rows=4, cols=6, cell_px=probe)
+    assert cached.warped is not None
+    cached_score = grid_focus_score(
+        gray,
+        quad,
+        rows=4,
+        cols=6,
+        cached_warped=cached.warped,
+        cached_cell_px=cached.cell_px,
+    )
+    assert cached_score == pytest.approx(native_score)
+
+    blurred = motion_blur(frame, length=19, angle_deg=0.0)
+    blurred_score = grid_focus_score(
+        cv2.cvtColor(blurred, cv2.COLOR_BGR2GRAY), quad, rows=4, cols=6
+    )
+    assert blurred_score < 1.25
+    assert blurred_score < native_score * 0.7
 
 
 # ------------------------------------------------------------------ grid helper

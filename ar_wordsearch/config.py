@@ -33,9 +33,11 @@ DEFAULT_ADAPTIVE_C = 10.0
 DEFAULT_VOTE_FRAMES = 3
 DEFAULT_REDETECT_INTERVAL = 15
 # Directional normalized-sharpness threshold (focus_score, contrast invariant,
-# half-resolution rectified grid). Calibrated on the T4 synthetic sequences:
-# clean/lighting/degraded/scene grids score >= ~1.6, mild L=5 blur >= ~1.3,
-# heavy motion blur L>=11 scores <= ~1.15 and snap_10 motion blur ~0.68.
+# evaluated on a native-scale rectified probe, half-resolution inside
+# focus_score). Calibrated on the T4 synthetic sequences and live-like frames:
+# clean/lighting/degraded/far sharp grids score >= ~1.33 (example_2 at ~28 px
+# cells scores ~1.95); source-resolution snap_01 mild L=5 blur ~1.53-1.96,
+# heavy motion blur L>=11 mostly <= ~1.23, and snap_10 motion blur ~0.85.
 DEFAULT_BLUR_THRESHOLD = 1.25
 DEFAULT_STABLE_MOTION_PX = 2.0
 DEFAULT_VERIFY_EVERY = 5

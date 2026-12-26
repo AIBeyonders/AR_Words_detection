@@ -94,6 +94,7 @@ from ar_wordsearch.tracking import (  # noqa: E402
     TrackingController,
     draw_tracking_overlay,
     focus_score,
+    grid_focus_score,
 )
 from ar_wordsearch.video_source import VideoSource  # noqa: E402
 from experiments.make_test_data import (  # noqa: E402
@@ -926,12 +927,23 @@ def run_blur_and_voting(
     entries = _load_scene_entries(snapshots_dir)
     thresh = float(DEFAULT_BLUR_THRESHOLD)
 
-    # (a) Focus-score separation on all 10 snapshots (rectified grid).
+    # (a) Focus-score separation on all 10 snapshots (native-scale grid probe).
     for entry in entries:
         img = cv2.imread(str(snapshots_dir / entry["file"]), cv2.IMREAD_COLOR)
         pkt = preprocess_frame(img, index=0, detect_scale=0.5)
         det = detect_grid(pkt.gray, raw_gray=pkt.raw_gray, detect_input=pkt.detect_input, detect_scale=0.5)
-        score = focus_score(det.warped) if det.found and det.warped is not None else 0.0
+        if det.found and det.corners is not None and det.warped is not None:
+            score = grid_focus_score(
+                pkt.raw_gray,
+                det.corners,
+                rows=det.rows,
+                cols=det.cols,
+                max_cell_px=det.cell_px,
+                cached_warped=det.warped,
+                cached_cell_px=det.cell_px,
+            )
+        else:
+            score = 0.0
         rows.append(
             {
                 "study": "snapshot_gate",
@@ -953,15 +965,23 @@ def run_blur_and_voting(
             }
         )
 
-    # (b) Synthetic motion blur length sweep on rectified snap_01.
+    # (b) Synthetic motion blur length sweep on snap_01 at source resolution
+    # (scored with the same native-scale probe as the live tracking gate).
     snap1 = cv2.imread(str(snapshots_dir / "snap_01_frontal_even_near.png"), cv2.IMREAD_COLOR)
     p1 = preprocess_frame(snap1, index=0, detect_scale=0.5)
     det1 = detect_grid(p1.gray, raw_gray=p1.raw_gray, detect_input=p1.detect_input, detect_scale=0.5)
-    assert det1.found and det1.warped is not None
+    assert det1.found and det1.corners is not None and det1.warped is not None
     for length in (0, 3, 5, 7, 11, 15, 19, 21, 31):
         for angle in ((0.0,) if length == 0 else (0.0, 45.0, 90.0)):
-            warped = det1.warped if length == 0 else motion_blur(det1.warped, length, angle)
-            sc = focus_score(warped)
+            blurred_src = snap1 if length == 0 else motion_blur(snap1, length, angle)
+            pkt_b = preprocess_frame(blurred_src, index=0, detect_scale=0.5)
+            sc = grid_focus_score(
+                pkt_b.raw_gray,
+                det1.corners,
+                rows=det1.rows,
+                cols=det1.cols,
+                max_cell_px=det1.cell_px,
+            )
             rows.append(
                 {
                     "study": "blur_sweep",
@@ -1019,7 +1039,18 @@ def run_blur_and_voting(
                 "blur_length": 15,
                 "blur_angle_deg": 0.0,
                 "vote_frames_cfg": vf,
-                "focus_score": _round(focus_score(det1.warped), 4),
+                "focus_score": _round(
+                    grid_focus_score(
+                        p1.raw_gray,
+                        det1.corners,
+                        rows=det1.rows,
+                        cols=det1.cols,
+                        max_cell_px=det1.cell_px,
+                        cached_warped=det1.warped,
+                        cached_cell_px=det1.cell_px,
+                    ),
+                    4,
+                ),
                 "threshold": thresh,
                 "flagged_blurry": "",
                 "frames": 30,
@@ -1732,6 +1763,17 @@ def run_performance(
     pts = pose.detect_features(pkt1.gray, det1.corners)
     track_stats = _pair_dict(_benchmark_ms(lambda: pose.track(pkt1.gray, pkt1.gray, pts, det1.corners), warmup=10, timed_runs=100))
     blur_stats = _pair_dict(_benchmark_ms(lambda: focus_score(det1.warped), warmup=10, timed_runs=100))
+    native_blur_stats = _pair_dict(_benchmark_ms(
+        lambda: grid_focus_score(
+            pkt1.raw_gray,
+            det1.corners,
+            rows=det1.rows,
+            cols=det1.cols,
+            max_cell_px=det1.cell_px,
+        ),
+        warmup=10,
+        timed_runs=100,
+    ))
     warp_stats = _pair_dict(_benchmark_ms(
         lambda: grid_from_corners(pkt1.raw_gray, det1.corners, rows=10, cols=10, cell_px=64, order=False),
         warmup=10,
@@ -1798,6 +1840,7 @@ def run_performance(
             "pose_track_klt_ransac": track_stats,
             "grid_from_corners_warp": warp_stats,
             "focus_score": blur_stats,
+            "grid_focus_score_native_probe": native_blur_stats,
             "read_single_orientation_10x10": read1_stats,
         },
         "static_in_memory": static_bench,

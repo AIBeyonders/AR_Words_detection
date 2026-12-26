@@ -221,8 +221,12 @@ def test_camera_requests_resolution_and_discards_warmup_frames(monkeypatch):
         assert source.kind == "camera"
         assert source.is_live is True
         assert source.fps_hint == 30.0
-        assert (cv2.CAP_PROP_FRAME_WIDTH, 1280) in fake.set_calls
-        assert (cv2.CAP_PROP_FRAME_HEIGHT, 720) in fake.set_calls
+        # Default MJPG must be requested before width/height (UVC ordering).
+        assert fake.set_calls == [
+            (cv2.CAP_PROP_FOURCC, float(cv2.VideoWriter_fourcc(*"MJPG"))),
+            (cv2.CAP_PROP_FRAME_WIDTH, 1280),
+            (cv2.CAP_PROP_FRAME_HEIGHT, 720),
+        ]
 
         ok, frame = source.read()
         assert ok and frame is not None
@@ -232,6 +236,15 @@ def test_camera_requests_resolution_and_discards_warmup_frames(monkeypatch):
         ok, frame = source.read()
         assert ok and frame is not None
         assert int(frame[0, 0, 0]) == 4
+
+
+def test_camera_fourcc_none_keeps_default_format(monkeypatch):
+    fake = FakeCapture(frames=[_solid_image((1, 2, 3))])
+    monkeypatch.setattr(vs, "_create_capture", lambda _source: fake)
+    with VideoSource(0, warmup_frames=0, width=640, height=480, fourcc=None):
+        props = [prop for prop, _ in fake.set_calls]
+        assert cv2.CAP_PROP_FOURCC not in props
+        assert props == [cv2.CAP_PROP_FRAME_WIDTH, cv2.CAP_PROP_FRAME_HEIGHT]
 
 
 def test_camera_open_failure_raises(monkeypatch):
@@ -260,9 +273,20 @@ def test_camera_read_failure_returns_false(monkeypatch):
 def test_camera_fourcc_requested(monkeypatch):
     fake = FakeCapture(frames=[_solid_image((1, 2, 3))])
     monkeypatch.setattr(vs, "_create_capture", lambda _source: fake)
-    with VideoSource(0, warmup_frames=0, fourcc="MJPG"):
+    with VideoSource(0, warmup_frames=0, fourcc="YUYV"):
+        fourcc_calls = [
+            (prop, value)
+            for prop, value in fake.set_calls
+            if prop == cv2.CAP_PROP_FOURCC
+        ]
+        assert fourcc_calls == [
+            (cv2.CAP_PROP_FOURCC, float(cv2.VideoWriter_fourcc(*"YUYV")))
+        ]
         props = [prop for prop, _ in fake.set_calls]
-        assert cv2.CAP_PROP_FOURCC in props
+        assert props.index(cv2.CAP_PROP_FOURCC) < props.index(
+            cv2.CAP_PROP_FRAME_WIDTH
+        )
+        assert vs.DEFAULT_CAMERA_FOURCC == "MJPG"
 
 
 def test_invalid_arguments_rejected(tmp_path: Path):

@@ -30,10 +30,12 @@ import numpy as np
 
 from .config import (
     DEFAULT_BLUR_THRESHOLD,
+    DEFAULT_GRID_CELL_PX,
     DEFAULT_REDETECT_INTERVAL,
     DEFAULT_STABLE_MOTION_PX,
     DEFAULT_VERIFY_EVERY,
     DEFAULT_VOTE_FRAMES,
+    MIN_GRID_CELL_PX,
     RuntimeConfig,
 )
 from .grid import GridDetection, detect_grid, grid_from_corners
@@ -161,6 +163,119 @@ def focus_score(image: np.ndarray) -> float:
 def is_blurry(image: np.ndarray, threshold: float = DEFAULT_BLUR_THRESHOLD) -> bool:
     """True when :func:`focus_score` is below ``threshold``."""
     return focus_score(image) < float(threshold)
+
+
+# --------------------------------------------- native-scale focus probe (T4)
+def native_cell_px(corners: np.ndarray, *, rows: int, cols: int) -> float:
+    """Estimate the source-image cell pitch (pixels) of a tracked grid quad.
+
+    Uses the average of the two horizontal edge lengths divided by ``cols`` and
+    the two vertical edge lengths divided by ``rows``, then averages those two
+    pitches.  Returns ``0.0`` for a non-finite/``wrong-shape`` quad.
+    """
+    if rows <= 0 or cols <= 0:
+        raise ValueError(f"rows and cols must be positive, got {rows}x{cols}")
+    quad = np.asarray(corners, dtype=np.float64)
+    if quad.shape != (4, 2) or not np.all(np.isfinite(quad)):
+        return 0.0
+    top = float(np.linalg.norm(quad[1] - quad[0]))
+    right = float(np.linalg.norm(quad[2] - quad[1]))
+    bottom = float(np.linalg.norm(quad[2] - quad[3]))
+    left = float(np.linalg.norm(quad[3] - quad[0]))
+    horizontal_cell = (top + bottom) / (2.0 * float(cols))
+    vertical_cell = (left + right) / (2.0 * float(rows))
+    return 0.5 * (horizontal_cell + vertical_cell)
+
+
+def focus_probe_cell_px(
+    corners: np.ndarray,
+    *,
+    rows: int,
+    cols: int,
+    max_cell_px: int = DEFAULT_GRID_CELL_PX,
+) -> int:
+    """Choose the rectified cell size for the sharpness probe.
+
+    Warping a far sheet (native cell ~28 px) up to the 64 px reader canvas
+    softens strokes and lowers :func:`focus_score`, so the blur gate is
+    evaluated at the sheet's native scale instead.  The probe is clamped to
+    ``[min(MIN_GRID_CELL_PX, max_cell_px), max_cell_px]`` so it never
+    downsamples a large sheet and never collapses below the readable cell floor.
+    """
+    cap = max(1, int(max_cell_px))
+    native = native_cell_px(corners, rows=rows, cols=cols)
+    if native <= 0.0:
+        return cap
+    floor = min(int(MIN_GRID_CELL_PX), cap)
+    return int(max(floor, min(cap, int(round(native)))))
+
+
+def grid_focus_score(
+    raw_gray: np.ndarray,
+    corners: np.ndarray,
+    *,
+    rows: int,
+    cols: int,
+    max_cell_px: int = DEFAULT_GRID_CELL_PX,
+    cached_warped: np.ndarray | None = None,
+    cached_cell_px: int | None = None,
+) -> float:
+    """Illumination-robust focus score of ``corners`` at native grid scale.
+
+    The quad is rectified to square cells of
+    :func:`focus_probe_cell_px` size (using the same cubic interpolation and
+    replicated borders as :func:`grid_from_corners`) and scored with
+    :func:`focus_score`.  When ``cached_warped`` already has exactly that cell
+    size it is scored directly, avoiding a redundant warp.
+    """
+    probe_cell = focus_probe_cell_px(
+        corners, rows=rows, cols=cols, max_cell_px=max_cell_px
+    )
+    if (
+        cached_warped is not None
+        and cached_cell_px is not None
+        and int(cached_cell_px) == probe_cell
+    ):
+        return focus_score(cached_warped)
+
+    quad = np.asarray(corners, dtype=np.float64).reshape(-1, 2)
+    if quad.shape != (4, 2) or not np.all(np.isfinite(quad)):
+        return 0.0
+    try:
+        gray = _as_gray_u8(raw_gray)
+    except ValueError:
+        return 0.0
+    height, width = gray.shape[:2]
+    quad = quad.copy()
+    quad[:, 0] = np.clip(quad[:, 0], 0.0, width - 1.0)
+    quad[:, 1] = np.clip(quad[:, 1], 0.0, height - 1.0)
+    rect_width = int(cols) * probe_cell
+    rect_height = int(rows) * probe_cell
+    destination = np.array(
+        [
+            [0.0, 0.0],
+            [rect_width, 0.0],
+            [rect_width, rect_height],
+            [0.0, rect_height],
+        ],
+        dtype=np.float32,
+    )
+    try:
+        homography = cv2.getPerspectiveTransform(
+            quad.astype(np.float32), destination
+        )
+    except cv2.error:
+        return 0.0
+    if not np.all(np.isfinite(homography)) or abs(float(homography[2, 2])) < 1e-12:
+        return 0.0
+    warped = cv2.warpPerspective(
+        gray,
+        homography,
+        (rect_width, rect_height),
+        flags=cv2.INTER_CUBIC,
+        borderMode=cv2.BORDER_REPLICATE,
+    )
+    return focus_score(warped)
 
 
 # ---------------------------------------------------------------- pose track
@@ -939,7 +1054,17 @@ class TrackingController:
                 info.tracking_ok = False
                 info.reason = "grid_build_failed"
                 return result, None, None
-            blur_score = focus_score(new_grid.warped)
+            # Focus gate on a native-scale probe (avoids penalizing far sheets
+            # whose cells are upsampled onto the 64 px reader canvas).
+            blur_score = grid_focus_score(
+                raw_gray,
+                result.corners,
+                rows=self._lock_rows,
+                cols=self._lock_cols,
+                max_cell_px=self._lock_cell_px,
+                cached_warped=new_grid.warped,
+                cached_cell_px=new_grid.cell_px,
+            )
             info.blur_score = blur_score
             info.blurry = blur_score < float(self.config.blur_threshold)
             info.stable = (not info.blurry) and (
@@ -1427,9 +1552,17 @@ class TrackingController:
                 self._frame_grid = failure
                 self._init_tracker(packet, failure.corners, timer)
                 info.reanchored = True
-                verify_now = (
-                    self._letters is not None
-                    and focus_score(failure.warped) >= float(self.config.blur_threshold)
+                verify_now = self._letters is not None and (
+                    grid_focus_score(
+                        self._warp_gray(packet),
+                        failure.corners,
+                        rows=failure.rows,
+                        cols=failure.cols,
+                        max_cell_px=failure.cell_px,
+                        cached_warped=failure.warped,
+                        cached_cell_px=failure.cell_px,
+                    )
+                    >= float(self.config.blur_threshold)
                 )
                 if verify_now:
                     self._frames_since_verify = 0

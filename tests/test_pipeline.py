@@ -497,6 +497,75 @@ def test_pipeline_no_tolerant_disables_tolerant_search(tmp_path: Path, fake_disp
     assert loop._snapshot_config()["tolerant_search"] is False
 
 
+def test_live_like_far_example2_reaches_track_with_ar_overlays(tmp_path: Path):
+    """Regression: 640x480 far sheet (native ~28 px cells) must not stall in LOCK."""
+    from ar_wordsearch.grid import detect_grid
+    from ar_wordsearch.preprocess import preprocess_frame
+    from ar_wordsearch.tracking import TrackerState
+
+    repo_root = Path(__file__).resolve().parents[1]
+    sheet = cv2.imread(str(repo_root / "Examples" / "example_2.jpg"))
+    assert sheet is not None
+    sheet_pkt = preprocess_frame(sheet, index=0, detect_scale=0.5)
+    sheet_det = detect_grid(
+        sheet_pkt.gray,
+        raw_gray=sheet_pkt.raw_gray,
+        detect_input=sheet_pkt.detect_input,
+        detect_scale=0.5,
+    )
+    assert sheet_det.found and sheet_det.corners is not None
+    target = np.float32(
+        [[160.5, 68.5], [479.0, 73.0], [477.6, 423.9], [162.0, 428.4]]
+    )
+    homography = cv2.getPerspectiveTransform(
+        sheet_det.corners.astype(np.float32), target
+    )
+    live_like = cv2.warpPerspective(
+        sheet,
+        homography,
+        (640, 480),
+        flags=cv2.INTER_LINEAR,
+        borderMode=cv2.BORDER_REPLICATE,
+    )
+    assert live_like.shape == (480, 640, 3)
+
+    frames_dir = tmp_path / "frames"
+    frames_dir.mkdir()
+    assert cv2.imwrite(str(frames_dir / "00.png"), live_like)
+    words = tmp_path / "words.txt"
+    words.write_text((repo_root / "Examples" / "words.txt").read_text(encoding="utf-8"))
+
+    cfg = RuntimeConfig(
+        source=str(frames_dir),
+        words_path=str(words),
+        no_display=True,
+        loop=True,
+        max_frames=12,
+        snapshot_dir=str(tmp_path / "snaps"),
+    )
+    loop = LiveLoop(cfg)
+    assert loop.run() == 12
+    assert loop.tracking.state == TrackerState.TRACK
+    assert loop.tracking.full_detection_count <= 2
+    packet = loop._last_packet
+    assert packet is not None
+    assert packet.letters is not None
+    assert packet.search is not None
+    assert packet.tracking is not None
+    assert packet.tracking.state == TrackerState.TRACK
+    assert packet.search.found_count == 8  # 8 words present; ROBOT is absent
+    # Grid and AR overlay projected onto the raw 640x480 frame with found chips.
+    assert packet.ar is not None
+    assert packet.ar.projected is True
+    assert len(packet.ar.word_colors) == 9
+    assert {w.word for w in packet.search.words if w.found} == set(
+        packet.ar.word_colors
+    ) - {"ROBOT"}
+    hud = loop._hud_info()
+    assert hud.state_label.startswith("T4 TRACK")
+    assert any(kind == "found" for _word, _col, kind in hud.word_statuses)
+
+
 def test_pipeline_frame0_defers_letters_and_search_until_locked_and_voted(
     tmp_path: Path, fake_display
 ):

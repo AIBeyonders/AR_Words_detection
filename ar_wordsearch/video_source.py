@@ -13,6 +13,10 @@ import numpy as np
 
 IMAGE_EXTENSIONS = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff", ".webp"}
 CAMERA_WARMUP_FRAMES = 5
+# Default camera pixel format: requesting MJPG before resolution makes UVC
+# webcams expose full 1280x720 (instead of falling back to 640x480 YUYV).
+# Pass ``fourcc=None`` to leave the camera's default format untouched.
+DEFAULT_CAMERA_FOURCC = "MJPG"
 
 
 class VideoSourceError(RuntimeError):
@@ -49,7 +53,9 @@ class VideoSource:
         ``True`` loops at the end; ``False`` returns ``(False, None)``.
         ``None`` = auto: image folders loop, video files stop at EOF, cameras never loop.
     fourcc:
-        Optional 4-character FOURCC requested for cameras (e.g. ``"MJPG"``).
+        Optional 4-character FOURCC requested for cameras (default ``"MJPG"``,
+        requested before the capture resolution so UVC cameras expose
+        1280x720).  Pass ``None`` to leave the camera's default format.
     """
 
     def __init__(
@@ -61,7 +67,7 @@ class VideoSource:
         height: int = 720,
         warmup_frames: int | None = None,
         loop: bool | None = None,
-        fourcc: str | None = None,
+        fourcc: str | None = DEFAULT_CAMERA_FOURCC,
     ) -> None:
         if isinstance(source, bool):
             raise VideoSourceError("Source must be a camera index, video file, or image folder.")
@@ -131,10 +137,13 @@ class VideoSource:
                 cap.release()
             raise VideoSourceError(f"Could not open camera index {index}.")
 
-        cap.set(cv2.CAP_PROP_FRAME_WIDTH, self._width)
-        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self._height)
+        # Order matters on UVC cameras: selecting MJPG first lets the driver
+        # accept the requested 1280x720 mode; setting size first can lock the
+        # device into its default 640x480 YUYV stream.
         if self._fourcc:
             cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*self._fourcc))
+        cap.set(cv2.CAP_PROP_FRAME_WIDTH, self._width)
+        cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self._height)
 
         self._capture = cap
         self._fps_hint = _positive_or_none(cap.get(cv2.CAP_PROP_FPS))
